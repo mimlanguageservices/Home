@@ -1,0 +1,157 @@
+// Full 60 minute Test 9 content. The CORRECT option is written first; pos gives the letter it moves to (see build-full-tests.mjs).
+const L = [
+  { id: 'F9-01', type: 'Teacher instructions · homeroom teacher', pos: 'A',
+    turns: [['Mr. Ortiz', `Before the exam begins, please put your phones and smartwatches in the box on my desk. You may only have a pencil, an eraser and a bottle of water on your table. If you finish early, stay in your seat and check your answers. Don't talk to anyone until every student has handed in the exam, even if you're only asking to borrow an eraser.`]],
+    questions: [{ q: `What should students do if they finish early?`, o: [`Stay in their seats and check their answers`, `Leave the classroom quietly`, `Take their phones back`, `Help other students`], why: `"If you finish early, stay in your seat and check your answers."` }] },
+  { id: 'F9-02', type: 'School announcement', pos: 'C',
+    turns: [['Announcer', `Good morning! Our International Food Day will be on Friday, the twentieth. Each class has chosen a country and will prepare a typical dish to share. Parents are welcome to help with the cooking. Food will be served in the courtyard during the long break. Please bring your own plate and fork, because we want to avoid using plastic ones this year.`]],
+    questions: [{ q: `Why should students bring their own plate and fork?`, o: [`The school wants to avoid plastic plates and forks`, `There will not be enough food`, `The cafeteria will be closed`, `Each class will choose a country`], why: `"Bring your own plate and fork, because we want to avoid using plastic ones this year."` }] },
+  { id: 'F9-03', type: 'Short talk · coach', pos: 'D',
+    turns: [['Coach Silva', `Great news, girls. Our soccer team has been invited to a tournament in Medellín next month. We'll travel by bus on Friday morning and stay in a hotel for two nights. The school will pay for the hotel and the bus, but each player needs to bring money for meals. I'll send a letter home today with all the details. Your parents must sign it and return it by Wednesday.`]],
+    questions: [{ q: `What do players have to pay for?`, o: [`Their meals`, `The hotel`, `The bus`, `The tournament fee`], why: `"The school will pay for the hotel and the bus, but each player needs to bring money for meals."` }] },
+  { id: 'F9-04', type: 'Teacher instructions · science teacher', pos: 'B',
+    turns: [['Ms. Rivera', `In today's experiment, you'll heat water and measure how its temperature changes. Put the thermometer in the water, but don't let it touch the bottom of the glass, or you'll be measuring the glass, not the water. Write down the temperature every two minutes in the table on your worksheet. When you're done, don't touch the glass. Let it cool for at least ten minutes.`]],
+    questions: [{ q: `Why shouldn't the thermometer touch the bottom of the glass?`, o: [`It would measure the glass instead of the water`, `It could break`, `The water would cool down`, `It would be hard to read`], why: `"Don't let it touch the bottom of the glass, or you'll be measuring the glass, not the water."` }] },
+  { id: 'F9-05', type: 'Short talk · school counselor', pos: 'A',
+    turns: [['Counselor', `Exams are coming, and many of you have told me you feel stressed. So, next Tuesday after school, I'll run a workshop on study skills. We'll talk about how to make a study plan, how to take good notes and how to remember information for longer. It's free, but there are only thirty places, so sign up at my office soon if you're interested.`]],
+    questions: [{ q: `Why should interested students sign up soon?`, o: [`There are only thirty places`, `The workshop is tomorrow`, `It costs less if you sign up early`, `The counselor is leaving the school`], why: `"There are only thirty places, so sign up at my office soon."` }] },
+  { id: 'F9-06', type: 'Short talk · drama teacher', pos: 'C',
+    turns: [['Ms. Park', `The play is only three weeks away, so we need to start thinking about costumes. The school has a box of old costumes, but most of them won't fit you. Please look at home for clothes that could work for your character. Don't buy anything new. If you can't find something, tell me by next Friday, and we'll make it together in class.`]],
+    questions: [{ q: `What does the teacher ask students to do?`, o: [`Look for clothes at home for their character`, `Buy new costumes`, `Bring the old costume box`, `Make costumes over the weekend`], why: `"Please look at home for clothes that could work for your character. Don't buy anything new."` }] },
+  { id: 'F9-07', type: 'Conversation · two friends', pos: 'DBC',
+    turns: [['Maya', `Did you see the poster for the cooking competition? Teams of two have to make a healthy lunch in one hour.`], ['Leo', `I saw it. Do you want to be my partner?`],
+      ['Maya', `Sure! But what should we make? It has to cost less than thirty thousand pesos.`], ['Leo', `How about a chicken and vegetable rice? My grandmother taught me how to make it, and it isn't expensive.`],
+      ['Maya', `Sounds good. I can make a fruit salad for dessert. I'm good at cutting fruit into nice shapes.`], ['Leo', `Perfect. Should we practice first?`],
+      ['Maya', `Definitely. Let's cook at my house on Sunday and time ourselves. If it takes longer than an hour, we'll have to change something.`]],
+    questions: [
+      { q: `What is a rule of the competition?`, o: [`The lunch must cost less than thirty thousand pesos`, `Each person cooks alone`, `The meal must be a dessert`, `Grandparents can help`], why: `"It has to cost less than thirty thousand pesos."` },
+      { q: `Why does Leo suggest chicken and vegetable rice?`, o: [`He knows how to make it and it is cheap`, `It is Maya's favorite food`, `It is very quick to make`, `The competition requires rice`], why: `"My grandmother taught me how to make it, and it isn't expensive."` },
+      { q: `Why do they plan to practice on Sunday?`, o: [`To see if they can finish in one hour`, `To buy the ingredients`, `To meet the judges`, `To take photos for the poster`], why: `"Let's cook at my house on Sunday and time ourselves."` }] },
+  { id: 'F9-08', type: 'Conversation · student and teacher', pos: 'ACB',
+    turns: [['Valeria', `Mr. Hale, I was sick yesterday and missed the history test. Can I still take it?`], ['Mr. Hale', `I'm sorry you were sick, Valeria. Are you feeling better now?`],
+      ['Valeria', `Yes, much better. I have a note from my doctor.`], ['Mr. Hale', `Good. Please give it to the school secretary so your absence is recorded. You can take the test on Thursday during the lunch break, in my classroom.`],
+      ['Valeria', `Will it be the same test?`], ['Mr. Hale', `It covers the same topics, but the questions are different. And you'll have the full forty-five minutes, so come right after the bell.`],
+      ['Valeria', `Okay. Could I borrow someone's notes from yesterday's class, too?`], ['Mr. Hale', `Yesterday we only did the test, so you didn't miss any new material.`]],
+    questions: [
+      { q: `Why did Valeria miss the history test?`, o: [`She was sick`, `She forgot about it`, `She had a doctor's appointment`, `She was at a competition`], why: `"I was sick yesterday and missed the history test."` },
+      { q: `What does Mr. Hale tell Valeria to do with the doctor's note?`, o: [`Give it to the school secretary`, `Show it to her classmates`, `Bring it on Thursday`, `Keep it at home`], why: `"Please give it to the school secretary so your absence is recorded."` },
+      { q: `Why doesn't Valeria need to borrow notes?`, o: [`There was no new material yesterday`, `Mr. Hale will give her his notes`, `The test is open book`, `She already has notes from a friend`], why: `"Yesterday we only did the test, so you didn't miss any new material."` }] },
+  { id: 'F9-09', type: 'Academic talk · earth science', pos: 'BDAC',
+    turns: [['Mr. Hale', `The surface of the Earth isn't one solid piece. It's broken into huge pieces called tectonic plates, which fit together like a puzzle. These plates float on a layer of hot, soft rock, and they move very slowly, about as fast as your fingernails grow, just a few centimeters a year.`],
+      ['Mr. Hale', `Where two plates meet, they can push against each other, pull apart or slide past each other. But the edges are rough, so the plates often get stuck. Pressure builds up for years, and then, suddenly, the rocks break and the plates jump forward. The energy travels through the ground in waves, and that's what we feel as an earthquake.`],
+      ['Mr. Hale', `Colombia has many earthquakes because it sits where several plates meet, including the Nazca plate under the Pacific Ocean, which is slowly pushing under South America. Scientists can't predict exactly when an earthquake will happen. That's why it's important to build strong buildings and to practice what to do: drop to the ground, cover your head and hold on until the shaking stops.`]],
+    questions: [
+      { q: `What is the talk mainly about?`, o: [`What causes earthquakes`, `How to build a house`, `The history of the Pacific Ocean`, `How scientists predict earthquakes exactly`], why: `The talk explains tectonic plates and how they cause earthquakes.` },
+      { q: `How fast do tectonic plates move?`, o: [`A few centimeters a year`, `A few meters a day`, `As fast as a car`, `They don't move at all`], why: `"About as fast as your fingernails grow, just a few centimeters a year."` },
+      { q: `According to the talk, what happens just before an earthquake?`, o: [`Stuck rocks suddenly break and the plates move`, `The plates melt`, `The ocean becomes very hot`, `The plates stop moving`], why: `"Pressure builds up for years, and then, suddenly, the rocks break and the plates jump forward."` },
+      { q: `Why does Colombia have many earthquakes?`, o: [`It is located where several plates meet`, `It has many tall mountains`, `It has many old buildings`, `It is near the equator`], why: `"Colombia has many earthquakes because it sits where several plates meet."` }] },
+  { id: 'F9-10', type: 'Academic talk · history', pos: 'CADB',
+    turns: [['Ms. Grant', `Ice cream is one of the world's favorite desserts, but for most of history, it was a luxury that only the rich could enjoy. The reason is simple: without freezers, keeping anything frozen was extremely difficult.`],
+      ['Ms. Grant', `More than two thousand years ago, in China and Persia, people mixed snow with fruit juice or honey to make cold desserts. They brought the snow down from the mountains and stored it underground in special buildings. Later, people discovered that adding salt to ice makes it much colder, cold enough to freeze milk and cream. This trick made it possible to make something closer to today's ice cream.`],
+      ['Ms. Grant', `By the 1600s, ice cream had become popular among kings and queens in Europe. But it only became a food for ordinary people in the 1800s. Two inventions made this possible: a hand-turned machine that made ice cream quickly, and new ways of producing and transporting ice. Then, in the twentieth century, electric freezers arrived, and ice cream could be found in almost every corner shop.`]],
+    questions: [
+      { q: `What is the talk mainly about?`, o: [`The history of ice cream`, `How to make ice cream at home`, `Why people like sweet food`, `How freezers work`], why: `The talk follows ice cream from ancient times to the twentieth century.` },
+      { q: `Why was ice cream only for the rich for a long time?`, o: [`Keeping things frozen was very difficult`, `Milk was very expensive`, `Kings did not allow others to eat it`, `Sugar did not exist`], why: `"Without freezers, keeping anything frozen was extremely difficult."` },
+      { q: `What did people discover about adding salt to ice?`, o: [`It makes the ice much colder`, `It makes the ice melt slower`, `It gives ice cream a better taste`, `It turns snow into juice`], why: `"Adding salt to ice makes it much colder."` },
+      { q: `According to the talk, what helped ordinary people enjoy ice cream in the 1800s?`, o: [`A machine for making it and better ways to get ice`, `Electric freezers`, `Snow from the mountains`, `Recipes from kings and queens`], why: `"Two inventions made this possible: a hand-turned machine ... and new ways of producing and transporting ice." Freezers came later.` }] }
+];
+
+const G = [
+  { id: 'F9G1', title: 'Learning the Guitar', kind: 'Email', pos: 'DABC',
+    text: `Dear Grandpa,\n\nI have some exciting news. I started guitar lessons two months ago! My teacher, Mr. Castro, says I'm learning very {1}. I practice for thirty minutes every day after I {2} my homework. So far I can play five songs, and one of them is the bambuco you used to sing to me. When you visit in December, I'd love {3} it for you. Could you bring your old songbook? I want {4} more songs from your time.\n\nHugs,\nEmilio`,
+    blanks: [
+      { o: [`quickly`, `quick`, `quicker`, `quickest`], why: `An adverb describes how he learns: "quickly".` },
+      { o: [`finish`, `finishing`, `will finish`, `finished it`], why: `After "after" in a habit, use the present simple: "after I finish".` },
+      { o: [`to play`, `playing`, `play`, `played`], why: `"I'd love to do something".` },
+      { o: [`to learn`, `learning`, `learn`, `learned`], why: `"Want to do something".` }] },
+  { id: 'F9G2', title: 'New Bicycle Parking', kind: 'Notice', pos: 'BCADB',
+    text: `Good news for students who ride to school! A new covered bicycle parking area {1} next to the east gate. It has space for sixty bikes and is protected {2} security cameras. To use it, students must register their bike at the front office and get a sticker. Bikes {3} a sticker will be removed. Always lock your bike, {4} the area is watched. Bikes may not be left overnight. Also, remember that riding is not allowed inside the school grounds; please walk your bike {5} the gate to the parking area.`,
+    blanks: [
+      { o: [`has been built`, `has built`, `is building`, `builds`], why: `The area receives the action: passive "has been built".` },
+      { o: [`by`, `with`, `from`, `of`], why: `Passive "protected by" + the agent.` },
+      { o: [`without`, `with`, `except`, `unless`], why: `"Bikes without a sticker" = bikes that don't have one.` },
+      { o: [`even though`, `because`, `so`, `in case`], why: `"Even though" shows contrast: lock it although cameras watch it.` },
+      { o: [`from`, `since`, `off`, `out`], why: `"From the gate to the parking area".` }] },
+  { id: 'F9G3', title: 'Change of Plans', kind: 'Text message', pos: 'ACDB',
+    text: `Hi everyone! Small change for our study group tomorrow. The library {1} closed because of a power cut, so let's meet at my house instead. My address is Calle 9 #12-40, {2} the bakery. We'll start at 4:00, and my mom said she'll make empanadas for us. Please bring your notes from chapters 5 and 6, and don't forget {3} the review sheet. Text me if you can't come or if you {4} lost.\nSantiago`,
+    blanks: [
+      { o: [`will be`, `was`, `has`, `being`], why: `Tomorrow is the future: "will be closed".` },
+      { o: [`across from`, `between`, `among`, `inside`], why: `"Across from" means on the other side of the street.` },
+      { o: [`to print`, `printing`, `print`, `printed`], why: `"Don't forget to do something".` },
+      { o: [`get`, `gets`, `got to`, `getting`], why: `"If you get lost": present simple after "if" for a future situation.` }] },
+  { id: 'F9G4', title: 'School Radio Needs You', kind: 'Announcement', pos: 'CADBCA',
+    text: `Our school radio station, Radio Rochester, is looking for new hosts and reporters for next year. The station broadcasts every day during the lunch break, {1} music, school news and interviews with teachers and students. You don't need any experience, {2} you should be comfortable speaking clearly and confidently. Hosts will choose the music and introduce each program, {3} reporters will find interesting stories around the school. All new members {4} a two-day training course in the recording studio, where they will learn how to use the microphones and editing software. If you are interested, record a one-minute audio clip about yourself and send it to radio@rochester.edu. In your clip, explain {5} you want to join and what kind of program you would like to create. The deadline is May 30, and the new team will be announced {6} the end of June.`,
+    blanks: [
+      { o: [`playing`, `plays`, `played`, `to playing`], why: `An -ing clause adds what the station does while broadcasting.` },
+      { o: [`but`, `so`, `because`, `or`], why: `"But" shows contrast: no experience is needed, but you must speak clearly.` },
+      { o: [`while`, `during`, `because`, `unless`], why: `"While" compares two different jobs.` },
+      { o: [`will take`, `takes`, `taking`, `has taken`], why: `A future plan: "will take".` },
+      { o: [`why`, `who`, `which`, `whose`], why: `"Why you want to join" gives the reason.` },
+      { o: [`at`, `in`, `on`, `to`], why: `"At the end of June".` }] },
+  { id: 'F9G5', title: 'The Painting Competition', kind: 'Part of a short story', pos: 'DBACDCB',
+    text: `When Ms. Park announced the city painting competition, Daniel's hand went up immediately. Art was the only subject {1} he never felt nervous. The theme was "My City," and he decided to paint the old market in Chía, with its colorful fruit stands and noisy crowds. He worked on it every evening for three weeks. The night before the deadline, he {2} the final details when his cat jumped onto the table and knocked over a glass of water. Brown and green colors ran across the sky of the painting. Daniel stared at it in shock. There was no time to start again. He was about to give up when he noticed something. The water had made the sky look stormy and dramatic, {3} rain was about to fall over the market. {4} of fixing it, he added a few umbrellas and people running for cover. The next morning, he handed it in, {5} sure what the judges would think. Two weeks later, Ms. Park called him to her desk. "The judges loved your painting," she said. "They said the stormy sky was the {6} original thing they had seen." Daniel smiled. He decided he would never tell anyone that his cat {7} the real artist.`,
+    blanks: [
+      { o: [`in which`, `which`, `where in`, `that in`], why: `"The subject in which he never felt nervous".` },
+      { o: [`was adding`, `added`, `has added`, `adds`], why: `An action in progress when something else happened: past continuous.` },
+      { o: [`as if`, `even if`, `unless`, `so that`], why: `"As if" describes how something looks: like rain was about to fall.` },
+      { o: [`Instead`, `Because`, `Rather`, `Despite`], why: `"Instead of" + -ing means in place of.` },
+      { o: [`not`, `no`, `none`, `nor`], why: `"Not sure" = uncertain.` },
+      { o: [`most`, `more`, `much`, `many`], why: `Superlative: "the most original".` },
+      { o: [`had been`, `has been`, `is`, `will be`], why: `Before the time of the story: past perfect "had been".` }] },
+  { id: 'F9G6', title: 'Why Is the Ocean Salty?', kind: 'Magazine article', pos: 'ACBDADCB',
+    text: `If you have ever swum in the sea and accidentally swallowed some water, you know it is very salty. In fact, if all the salt in the oceans {1} removed and spread over the land, it would form a layer more than 150 meters thick. But where does all this salt come {2}? Most of it starts in rocks on land. When rain falls, it is slightly acidic, so it slowly breaks down rocks and dissolves tiny amounts of minerals. Rivers then carry these minerals to the sea. River water does not taste salty {3} the amount of salt in it is very small. However, rivers have been carrying salt to the oceans for millions of years. When ocean water evaporates in the sun, the water goes up into the air, but the salt {4} behind. Over time, this has made the sea {5} saltier. Some salt also comes from openings in the ocean floor, {6} hot water full of minerals comes out. Interestingly, the oceans are not getting much saltier today. Scientists believe that the amount of salt {7} enters the ocean is about the same as the amount that gets trapped in the sea floor. That is {8} the saltiness of the ocean has stayed nearly the same for a very long time.`,
+    blanks: [
+      { o: [`were`, `is`, `will be`, `has been`], why: `An unreal condition ("would form") uses the past: "if all the salt were removed".` },
+      { o: [`from`, `of`, `out`, `to`], why: `"Where does it come from?"` },
+      { o: [`because`, `although`, `unless`, `so`], why: `"Because" gives the reason it doesn't taste salty.` },
+      { o: [`stays`, `stay`, `staying`, `stayed it`], why: `"The salt" is singular, present simple: "stays".` },
+      { o: [`much`, `very`, `many`, `too much`], why: `"Much" makes a comparative stronger: "much saltier".` },
+      { o: [`where`, `which`, `who`, `when`], why: `"Where" adds information about a place (openings).` },
+      { o: [`that`, `who`, `what`, `whose`], why: `"That" refers to a thing (salt) and is the subject of "enters".` },
+      { o: [`why`, `because of`, `what`, `who`], why: `"That is why" introduces a result.` }] }
+];
+
+const R = [
+  { id: 'F9R1', title: 'Volunteer Guides Wanted', kind: 'Notice', level: 'A2-B1', pos: 'ACDBC',
+    text: [
+      `The Chía Historical Museum is looking for young volunteers to work as guides during the July vacation. If you are between fourteen and eighteen years old, love history and enjoy talking to people, this could be the perfect opportunity for you.`,
+      `What you will do: Volunteer guides lead groups of visitors, mostly families and school groups, through the museum's three rooms. You will explain the most important objects, answer questions and help children with activity sheets. Guides who speak English will also help foreign tourists.`,
+      `What we offer: All volunteers receive five days of free training, a museum T-shirt and lunch on the days they work. At the end of the program, you will get a certificate that shows the number of hours you volunteered. Many universities value this kind of experience.`,
+      `Requirements: You must be able to work at least three mornings a week for four weeks. A letter of permission from a parent is required for volunteers under eighteen.`,
+      `To apply, send a short letter explaining why you would like to be a guide to the museum's education office before June 10. Interviews will take place the following week.`],
+    questions: [
+      { type: `Main idea`, q: `What is the purpose of the notice?`, o: [`To find young volunteers to be museum guides`, `To advertise a new museum`, `To sell museum T-shirts`, `To explain the history of Chía`], why: `The notice describes a volunteer guide program and how to apply.` },
+      { type: `Detail`, q: `What will guides who speak English do?`, o: [`Help foreign tourists`, `Teach English classes`, `Write the activity sheets`, `Translate the certificates`], why: `"Guides who speak English will also help foreign tourists."` },
+      { type: `Detail`, q: `Which of the following is NOT offered to volunteers?`, o: [`A salary`, `Free training`, `A museum T-shirt`, `Lunch on working days`], why: `Volunteers get training, a T-shirt, lunch and a certificate, but no pay.` },
+      { type: `Vocabulary`, q: `The word "value" in paragraph 3 is closest in meaning to`, o: [`think is important`, `pay for`, `reject`, `forget`], why: `Universities think this experience is important.` },
+      { type: `Inference`, q: `A 16-year-old student wants to apply. What will she need besides a letter about herself?`, o: [`A letter of permission from a parent`, `A certificate from a university`, `A museum T-shirt`, `An English test`], why: `"A letter of permission from a parent is required for volunteers under eighteen."` }] },
+  { id: 'F9R2', title: 'The Lost Wallet', kind: 'Narrative', level: 'B1', pos: 'BDACBD',
+    text: [
+      `Andrés was waiting for the bus after school when he noticed a brown wallet lying on the bench next to him. He looked around, but there was nobody nearby. He opened it to see if there was a name inside. There was an ID card belonging to a woman called Rosa Méndez, a few photos of children and two hundred thousand pesos in cash.`,
+      `For a moment, Andrés thought about the money. His sneakers were old and had a hole in one side, and two hundred thousand pesos would buy a new pair. "Nobody would ever know," a small voice in his head said. But then he looked at the photos again: a little girl at a birthday party, and a boy in a soccer uniform. He imagined the woman searching desperately for the wallet.`,
+      `The address on the ID card was only a few blocks away, so instead of taking the bus, Andrés walked there. A tired-looking woman answered the door. When she saw the wallet, she put her hands to her mouth. "I've been looking for this all afternoon," she said. "That money was for my daughter's medicine."`,
+      `Mrs. Méndez tried to give Andrés some of the money as a reward, but he refused. Two weeks later, his homeroom teacher called him to the front of the class. Mrs. Méndez had written a letter to the school, telling the whole story. The principal read it aloud at the Monday assembly, and everyone clapped. Andrés felt his face go red, but he was smiling. His sneakers still had a hole in them, but he did not care at all.`],
+    questions: [
+      { type: `Detail`, q: `How did Andrés find out who owned the wallet?`, o: [`He found an ID card inside it`, `He asked the bus driver`, `He called the police`, `He recognized the photos`], why: `"There was an ID card belonging to a woman called Rosa Méndez."` },
+      { type: `Inference`, q: `Why did Andrés think about keeping the money?`, o: [`He needed new sneakers`, `He wanted to buy a birthday present`, `He had lost his own wallet`, `He needed money for the bus`], why: `"His sneakers were old and had a hole ... two hundred thousand pesos would buy a new pair."` },
+      { type: `Detail`, q: `What made Andrés decide to return the wallet?`, o: [`He looked at the photos and imagined the woman's worry`, `He saw a police officer`, `His teacher told him to`, `He was afraid someone had seen him`], why: `He looked at the photos and "imagined the woman searching desperately for the wallet."` },
+      { type: `Vocabulary`, q: `The word "desperately" in paragraph 2 is closest in meaning to`, o: [`in a very worried way`, `slowly and calmly`, `happily`, `without interest`], why: `She would be searching with great worry.` },
+      { type: `Detail`, q: `Why was the money important to Mrs. Méndez?`, o: [`It was for her daughter's medicine`, `It was for a birthday party`, `It was for her son's soccer uniform`, `It was her salary for the month`], why: `"That money was for my daughter's medicine."` },
+      { type: `Inference`, q: `What does the last sentence suggest about Andrés?`, o: [`He feels that doing the right thing was more important than new sneakers`, `He plans to buy new sneakers soon`, `He is embarrassed by his sneakers`, `He regrets returning the money`], why: `"His sneakers still had a hole in them, but he did not care at all."` }] },
+  { id: 'F9R3', title: 'Living Lights', kind: 'Academic (science)', level: 'B1-B2', pos: 'DBCADCA',
+    text: [
+      `On warm evenings in the countryside, small green lights sometimes blink on and off above the grass. These lights belong to fireflies, which in Colombia are often called "cocuyos" or "luciérnagas." Despite their name, fireflies are not flies at all. They are a type of beetle, and there are more than two thousand different species around the world.`,
+      `A firefly's light is produced in a special organ at the end of its body. Inside this organ, a chemical called luciferin mixes with oxygen and a substance called luciferase. The reaction gives off light. This process is called bioluminescence. Unlike a light bulb, which wastes most of its energy as heat, a firefly's light produces almost no heat at all. For this reason, it is sometimes called "cold light."`,
+      `Fireflies use their lights mainly to communicate. Each species has its own pattern of flashes, a little like a code. Males fly around flashing their pattern, and females on the ground answer with their own flashes. In some places, such as parts of Southeast Asia, thousands of fireflies flash together at exactly the same time, turning whole trees into blinking lights.`,
+      `Unfortunately, fireflies are becoming harder to find. One reason is light pollution. Streetlights and bright buildings make it difficult for fireflies to see each other's signals, so they cannot find partners. Fireflies also lose their homes when fields and wetlands are replaced by buildings, and pesticides used on farms can kill them. Scientists recommend turning off unnecessary outdoor lights at night to help these beautiful insects survive.`],
+    questions: [
+      { type: `Main idea`, q: `What is the passage mainly about?`, o: [`How and why fireflies produce light and the problems they face`, `The history of the light bulb`, `Different kinds of beetles`, `Night life in the Colombian countryside`], why: `The passage explains bioluminescence, communication and threats to fireflies.` },
+      { type: `Detail`, q: `What kind of animal is a firefly?`, o: [`A beetle`, `A fly`, `A butterfly`, `A bee`], why: `"Fireflies are not flies at all. They are a type of beetle."` },
+      { type: `Detail`, q: `Why is a firefly's light called "cold light"?`, o: [`It produces almost no heat`, `It only appears in cold weather`, `It is blue`, `It comes from cold water`], why: `"A firefly's light produces almost no heat at all."` },
+      { type: `Vocabulary`, q: `The word "pattern" in paragraph 3 is closest in meaning to`, o: [`a repeated way of doing something`, `a bright color`, `a kind of food`, `a place to live`], why: `Each species flashes in its own repeated way, like a code.` },
+      { type: `Detail`, q: `What do female fireflies do when they see a male's flashes?`, o: [`They answer with their own flashes`, `They fly away`, `They turn off their lights`, `They fly up into the trees`], why: `"Females on the ground answer with their own flashes."` },
+      { type: `Inference`, q: `How does light pollution affect fireflies?`, o: [`It makes it hard for them to find partners`, `It gives them more energy`, `It makes their lights brighter`, `It makes them hotter`], why: `"Streetlights ... make it difficult for fireflies to see each other's signals, so they cannot find partners."` },
+      { type: `Reference`, q: `The word "them" in the last paragraph ("pesticides used on farms can kill them") refers to`, o: [`fireflies`, `farms`, `fields`, `buildings`], why: `Pesticides can kill fireflies.` }] }
+];
+
+export default { id: 9, L, G, R };

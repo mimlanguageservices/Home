@@ -1,0 +1,158 @@
+// Full 60 minute Test 7 content. The CORRECT option is written first; pos gives the letter it moves to (see build-full-tests.mjs).
+const L = [
+  { id: 'F7-01', type: 'Teacher instructions · science teacher', pos: 'B',
+    turns: [['Mr. Hale', `On Thursday we're visiting the planetarium. Inside the dome, the lights will be turned off for the whole show, so it will be completely dark. Please go to the bathroom before the show starts, because you won't be able to leave in the middle. Also, phones must be switched off, not just silent. Even a small screen is very bright in the dark, and it ruins the show for everyone.`]],
+    questions: [{ q: `Why must phones be switched off during the show?`, o: [`Their screens are too bright in the dark`, `They can damage the equipment`, `Students will take photos`, `The show uses phone signals`], why: `"Even a small screen is very bright in the dark, and it ruins the show for everyone."` }] },
+  { id: 'F7-02', type: 'School announcement', pos: 'D',
+    turns: [['Announcer', `Attention, students. Starting Monday, the cafeteria will open a new snack bar with healthy options like fruit cups, yogurt and whole-grain muffins. Sweets and soft drinks will no longer be sold during the morning break. They will only be available after lunch. The snack bar will accept your student card, so you won't need to bring cash.`]],
+    questions: [{ q: `What change is the school making?`, o: [`Sweets will only be sold after lunch`, `The cafeteria will close during the break`, `Students must bring cash for snacks`, `Fruit will be free for everyone`], why: `"Sweets and soft drinks will no longer be sold during the morning break. They will only be available after lunch."` }] },
+  { id: 'F7-03', type: 'Short talk · PE teacher', pos: 'A',
+    turns: [['Coach Silva', `For the next three weeks, we'll be doing yoga in PE class instead of running. Yoga helps your balance and makes your muscles more flexible. You'll do it barefoot, so please make sure your feet are clean. The school has some mats, but not enough for everyone, so if you have a mat or a large towel at home, please bring it.`]],
+    questions: [{ q: `What should students bring if they have one?`, o: [`A mat or a large towel`, `Running shoes`, `Clean socks`, `A water bottle`], why: `"If you have a mat or a large towel at home, please bring it."` }] },
+  { id: 'F7-04', type: 'Short talk · geography teacher', pos: 'C',
+    turns: [['Ms. Grant', `Next Monday we'll have a short map quiz. I'll give you a blank map of South America, and you'll write the name of each country and its capital city. Spelling counts, so be careful with names like Asunción and Paramaribo. If you want to practice, there's a map game on the class website that you can play as many times as you like.`]],
+    questions: [{ q: `What does the teacher say about the quiz?`, o: [`Students must spell the names correctly`, `Students can use the website during the quiz`, `It is about the capitals of Europe`, `It will take place this Friday`], why: `"Spelling counts, so be careful with names."` }] },
+  { id: 'F7-05', type: 'Short talk · librarian', pos: 'B',
+    turns: [['Librarian', `I'm happy to tell you that the library now has an e-book app. You can borrow up to three e-books at a time and read them on a phone, tablet or computer. Each loan lasts two weeks. When the time is up, the book disappears from your device automatically, so there are no late fees. To log in, use your student number and the password you use for the school computers.`]],
+    questions: [{ q: `Why are there no late fees for e-books?`, o: [`The books disappear automatically after two weeks`, `E-books are free to buy`, `Students can keep them forever`, `The library sends reminders`], why: `"When the time is up, the book disappears from your device automatically, so there are no late fees."` }] },
+  { id: 'F7-06', type: 'Short talk · principal', pos: 'D',
+    turns: [['Mr. Ortiz', `This Friday will be a jeans day. Instead of your uniform, you can wear jeans and a T-shirt to school. If you want to take part, please bring two thousand pesos and give it to your homeroom teacher. All the money will help buy school supplies for a rural school near Guatavita. Please remember that T-shirts must not have any rude words or pictures on them.`]],
+    questions: [{ q: `What is the purpose of the jeans day?`, o: [`To raise money for another school`, `To celebrate the end of exams`, `To choose a new uniform`, `To sell T-shirts`], why: `"All the money will help buy school supplies for a rural school near Guatavita."` }] },
+  { id: 'F7-07', type: 'Conversation · two friends', pos: 'ACD',
+    turns: [['Valeria', `Leo, Mother's Day is on Sunday, and I still don't have a present. Any ideas?`], ['Leo', `Last year I gave my mom flowers, but they died after a few days. This year I'm making her breakfast in bed.`],
+      ['Valeria', `That's nice, but I can't cook at all. The last time I tried to make pancakes, I almost burned the kitchen.`], ['Leo', `Ha! Okay, what does your mom like doing?`],
+      ['Valeria', `She loves taking photos, but they're all on her phone. She always says she wants to print them, but she never has time.`], ['Leo', `Why don't you make her a photo album? You could choose the best pictures and write a little message under each one.`],
+      ['Valeria', `That's a great idea! There's a print shop near my house. I'll go tomorrow after school.`]],
+    questions: [
+      { q: `What is Leo going to give his mother?`, o: [`Breakfast in bed`, `Flowers`, `A photo album`, `Pancakes from a restaurant`], why: `"This year I'm making her breakfast in bed."` },
+      { q: `Why doesn't Valeria want to cook for her mother?`, o: [`She can't cook well`, `Her mother doesn't eat breakfast`, `She doesn't have time`, `Her kitchen is too small`], why: `"I can't cook at all. The last time I tried to make pancakes, I almost burned the kitchen."` },
+      { q: `What will Valeria probably do tomorrow?`, o: [`Print her mother's photos`, `Buy flowers`, `Take photos of her mother`, `Learn to make pancakes`], why: `She likes the album idea: "There's a print shop near my house. I'll go tomorrow."` }] },
+  { id: 'F7-08', type: 'Conversation · customer and shop assistant', pos: 'BDA',
+    turns: [['Mateo', `Hi. I bought these headphones here last week, but the left side stopped working.`], ['Shop assistant', `I'm sorry to hear that. Do you have the receipt?`],
+      ['Mateo', `Yes, here it is.`], ['Shop assistant', `Thank you. They're still under guarantee, so you have two options. We can send them to the company to be repaired, which takes about three weeks, or I can give you a new pair today.`],
+      ['Mateo', `A new pair, please. I need them for my online English class on Monday.`], ['Shop assistant', `No problem. We have the same model in black or white. Which would you prefer?`],
+      ['Mateo', `The white ones, please. My old ones were black, and I always lost them in my backpack.`]],
+    questions: [
+      { q: `What is the problem with Mateo's headphones?`, o: [`One side does not work`, `They are the wrong color`, `They are too big`, `He lost them in his backpack`], why: `"The left side stopped working."` },
+      { q: `Why does Mateo choose a new pair instead of a repair?`, o: [`He needs them for a class on Monday`, `The repair is too expensive`, `He doesn't have the receipt`, `The company is closed`], why: `"A new pair, please. I need them for my online English class on Monday." A repair takes three weeks.` },
+      { q: `Why does Mateo choose the white headphones?`, o: [`They are easier to find in his backpack`, `They are cheaper`, `They match his phone`, `The black ones are sold out`], why: `"My old ones were black, and I always lost them in my backpack."` }] },
+  { id: 'F7-09', type: 'Academic talk · earth science', pos: 'CADB',
+    turns: [['Ms. Rivera', `Colombia has more than a dozen active volcanoes, including the Nevado del Ruiz and the Galeras. But what exactly is a volcano? Deep under the ground, it's so hot that some rock melts. This melted rock is called magma. Because magma is lighter than the solid rock around it, it slowly rises toward the surface, and it collects in a space called a magma chamber.`],
+      ['Ms. Rivera', `Magma contains gases, a bit like the bubbles in a soda. As more magma enters the chamber, the pressure grows. When the pressure becomes too strong, the magma pushes through cracks in the ground and comes out. That's an eruption. Once magma reaches the surface, we call it lava.`],
+      ['Ms. Rivera', `Eruptions can be very dangerous. In 1985, the Nevado del Ruiz erupted and melted part of its glacier. The water mixed with ash and mud and rushed down the mountain, destroying the town of Armero. Today, scientists watch Colombia's volcanoes every day. They measure small earthquakes and changes in the gases, which can be signs that an eruption is coming.`]],
+    questions: [
+      { q: `What is the talk mainly about?`, o: [`How volcanoes erupt and why they are watched`, `The history of the town of Armero`, `How glaciers are formed`, `Why Colombia has so many mountains`], why: `The talk explains magma, eruptions and how scientists watch volcanoes.` },
+      { q: `Why does magma rise toward the surface?`, o: [`It is lighter than the solid rock around it`, `It is pushed by glaciers`, `It is pulled by the sun`, `It turns into gas`], why: `"Because magma is lighter than the solid rock around it, it slowly rises."` },
+      { q: `What causes an eruption?`, o: [`Too much pressure in the magma chamber`, `Heavy rain on the mountain`, `A glacier melting`, `Lava cooling down`], why: `"When the pressure becomes too strong, the magma pushes through cracks ... That's an eruption."` },
+      { q: `Why do scientists measure small earthquakes near volcanoes?`, o: [`They can be a sign that an eruption is coming`, `They make the magma cooler`, `They show where to build new towns`, `They help the glaciers grow`], why: `Small earthquakes and gas changes "can be signs that an eruption is coming."` }] },
+  { id: 'F7-10', type: 'Academic talk · history', pos: 'DBCA',
+    turns: [['Mr. Ortiz', `The first Olympic Games we know about took place in Olympia, Greece, in the year 776 BC. At first there was only one event: a running race about two hundred meters long. Over the years, more events were added, such as wrestling, boxing, horse racing and the pentathlon, which had five different sports.`],
+      ['Mr. Ortiz', `The ancient Games were very different from today's. They were part of a religious festival for the god Zeus. Only free Greek men could compete, and they competed without any clothes. Married women weren't even allowed to watch. Winners didn't receive gold medals. Instead, they got a crown made of olive leaves. But back home, they were treated as heroes and sometimes received free meals for the rest of their lives.`],
+      ['Mr. Ortiz', `The Games were so important that during them, a truce was declared. Wars between Greek cities stopped, so athletes and visitors could travel safely to Olympia. The ancient Games continued for more than a thousand years, until they ended around 393 AD. They were brought back in 1896 in Athens, and that's the beginning of the modern Olympics we watch today.`]],
+    questions: [
+      { q: `What is the talk mainly about?`, o: [`The ancient Olympic Games`, `How to train for a race`, `The life of the god Zeus`, `Wars between Greek cities`], why: `The talk describes the events, rules and prizes of the ancient Games.` },
+      { q: `What did winners receive at the ancient Games?`, o: [`A crown of olive leaves`, `A gold medal`, `A horse`, `Money from the king`], why: `"Instead, they got a crown made of olive leaves."` },
+      { q: `What was a truce?`, o: [`A time when wars stopped`, `A kind of race`, `A prize for winners`, `A religious song`], why: `"A truce was declared. Wars between Greek cities stopped."` },
+      { q: `According to the talk, what happened in 1896?`, o: [`The Olympics started again in Athens`, `The first race took place`, `The ancient Games ended`, `Women were allowed to compete for the first time`], why: `"They were brought back in 1896 in Athens."` }] }
+];
+
+const G = [
+  { id: 'F7G1', title: 'A Postcard from Cartagena', kind: 'Postcard', pos: 'ACBD',
+    text: `Dear Simón,\n\nGreetings from Cartagena! We arrived on Saturday, and it {1} hot every day since then. Yesterday we walked around the old city, which is surrounded {2} thick stone walls. The colorful houses and balconies full of flowers are beautiful. Tomorrow we're going to take a boat to the Rosario Islands, {3} I hope to go snorkeling. I wish you {4} here with us!\n\nSee you soon,\nGabriela`,
+    blanks: [
+      { o: [`has been`, `is`, `was being`, `will be`], why: `"Since then" (from a past time until now) uses the present perfect.` },
+      { o: [`by`, `with`, `from`, `in`], why: `The passive "is surrounded by" tells us what surrounds it.` },
+      { o: [`where`, `which`, `when`, `who`], why: `"Where" adds information about a place (the islands).` },
+      { o: [`were`, `are`, `will be`, `have been`], why: `"I wish you were here" uses the past form for an unreal present wish.` }] },
+  { id: 'F7G2', title: 'Gym Locker Rules', kind: 'Notice', pos: 'BDCAB',
+    text: `Lockers in the gym changing rooms are for students to use during PE classes and sports practice. Please bring your own lock. Lockers {1} be used overnight, and any lock left after 6:00 p.m. will be cut off. Do not leave money, phones or other valuable items in the lockers, because the school is not responsible {2} lost things. Wet towels and dirty clothes should be taken home the same day; otherwise, they will start to smell. If you notice that a locker is broken, please tell a PE teacher {3} possible. Students {4} do not follow these rules may lose their locker privileges {5} the rest of the term.`,
+    blanks: [
+      { o: [`may not`, `don't`, `not may`, `aren't`], why: `"May not" + verb means it is not allowed.` },
+      { o: [`for`, `of`, `with`, `about`], why: `"Responsible for" something.` },
+      { o: [`as soon as`, `as long as`, `so that`, `even if`], why: `"As soon as possible" means immediately, without delay.` },
+      { o: [`who`, `which`, `whose`, `what`], why: `"Who" refers to people (students).` },
+      { o: [`for`, `since`, `during`, `while`], why: `"For the rest of the term" shows a period of time.` }] },
+  { id: 'F7G3', title: 'Watering the Plants', kind: 'Text message', pos: 'DACB',
+    text: `Hi Andrea! Thanks again for agreeing to water my plants this week. The key is under the green flowerpot {1} the front door. The big plants in the living room need water every two days, but the small cactus only needs it once, {2} Thursday. Please don't put the plants in direct sun; they {3} burn. If you have any problems, my aunt lives in the apartment {4} mine. You can ask her for help.\nCarolina`,
+    blanks: [
+      { o: [`next to`, `between`, `among`, `along`], why: `"Next to" means beside one thing (the door).` },
+      { o: [`on`, `in`, `at`, `by`], why: `Use "on" with days: "on Thursday".` },
+      { o: [`might`, `must to`, `would to`, `may to`], why: `"Might" + base verb shows possibility. Modals don't take "to".` },
+      { o: [`above`, `over of`, `up`, `upper`], why: `"Above" means on a higher floor.` }] },
+  { id: 'F7G4', title: 'Science Week', kind: 'Announcement', pos: 'CABDAC',
+    text: `Science Week starts next Monday, and every grade {1} a special activity planned. Sixth graders will build bridges out of spaghetti and test which one can hold the {2} weight. Seventh graders will grow crystals from salt and sugar. Eighth and ninth graders will take part in a robot race in the gym. On Wednesday, a scientist from the National University will give a talk about {3} plastic affects the ocean. Parents are welcome to attend, but they need {4} at the front desk first. On Friday, all projects will be displayed in the main hall, and students will vote {5} their favorite. The three best projects will be sent to the regional science fair, {6} will be held in Tunja in November.`,
+    blanks: [
+      { o: [`has`, `have`, `having`, `are having`], why: `"Every grade" is singular, so "has".` },
+      { o: [`most`, `more`, `much`, `many`], why: `"The most weight" = the greatest weight.` },
+      { o: [`how`, `what`, `which`, `who`], why: `"How plastic affects the ocean" = the way it affects it.` },
+      { o: [`to sign in`, `signing in`, `sign in`, `signed in`], why: `"Need to" + verb.` },
+      { o: [`for`, `to`, `at`, `about`], why: `"Vote for" someone or something.` },
+      { o: [`which`, `who`, `where`, `what`], why: `", which" adds information about a thing (the fair).` }] },
+  { id: 'F7G5', title: 'The Missing Keys', kind: 'Part of a short story', pos: 'BCDABAD',
+    text: `It was the last day of our vacation at my grandparents' farm, and we {1} to leave at noon. Everything was packed, but when my father went to start the car, he could not find the keys. "I left them on the kitchen table last night," he said. "I'm sure of it." For an hour, we searched everywhere: under the sofa, in our bags, {2} in the chicken house. My mother was getting nervous {3} we had a long drive back to Bogotá. Then my little sister, Lucía, who {4} quiet the whole time, said, "Maybe Pepa took them." Pepa was my grandmother's crow. She liked {5} shiny things. We all laughed, but my grandfather stood up slowly. "Follow me," he said. Behind the barn, there was an old tree with a hole in its trunk. My grandfather reached inside and pulled out a spoon, two coins, a piece of mirror and, finally, my father's keys. Pepa watched us from a branch, {6} annoyed that we had found her treasure. Since then, we {7} our keys in a drawer whenever we visit the farm.`,
+    blanks: [
+      { o: [`were going`, `are going`, `go`, `have gone`], why: `A past plan: "we were going to leave".` },
+      { o: [`even`, `ever`, `yet`, `still`], why: `"Even" shows something surprising: they looked in the chicken house too.` },
+      { o: [`because`, `although`, `unless`, `so`], why: `"Because" gives the reason she was nervous.` },
+      { o: [`had been`, `has been`, `is`, `will be`], why: `Before the moment she spoke, so past perfect: "had been quiet".` },
+      { o: [`collecting`, `to collecting`, `collected`, `collects`], why: `"Like doing something".` },
+      { o: [`looking`, `looked`, `to look`, `looks`], why: `An -ing clause describes how Pepa watched: "looking annoyed".` },
+      { o: [`have kept`, `keep`, `kept`, `had kept`], why: `"Since then" (up to now) uses the present perfect.` }] },
+  { id: 'F7G6', title: 'Why Do Our Fingers Wrinkle in Water?', kind: 'Magazine article', pos: 'DBACCDBA',
+    text: `After a long bath or a swim, you have probably noticed that the skin on your fingers and toes {1} wrinkled, like a raisin. For many years, people believed this happened because the skin absorbed water and {2}. However, scientists discovered something surprising. In people {3} certain nerves in their fingers are damaged, the wrinkles do not appear. This means that the wrinkles are not just a result of water; they are controlled by the nervous system. When our hands stay in water for about five minutes, our blood vessels become narrower, and the skin is pulled down {4} small folds. But why would our bodies do this? One idea is that wrinkled fingers work like the tread on a car tire. In an experiment, people moved wet marbles from one box to another. Those with wrinkled fingers did the task faster {5} those with smooth fingers. The wrinkles probably helped our ancestors {6} wet rocks or catch fish in rivers. Interestingly, the wrinkles don't help with dry objects, {7} is probably why our fingers are not wrinkled all the time. Our bodies, it seems, are {8} smarter than we think.`,
+    blanks: [
+      { o: [`becomes`, `become`, `becoming`, `is become`], why: `"The skin" is singular, so "becomes".` },
+      { o: [`swelled`, `swelling`, `swell`, `swollen`], why: `Parallel with "absorbed": past simple "swelled".` },
+      { o: [`whose`, `who`, `which`, `that's`], why: `"Whose" shows possession: their nerves.` },
+      { o: [`into`, `onto`, `at`, `through`], why: `"Pulled into folds" shows a change of shape.` },
+      { o: [`than`, `then`, `as`, `that`], why: `A comparison: "faster than".` },
+      { o: [`grip`, `gripping`, `to gripped`, `gripped`], why: `"Help someone do something" can use the base form: "help our ancestors grip".` },
+      { o: [`which`, `who`, `what`, `where`], why: `", which" refers back to the whole idea before it.` },
+      { o: [`much`, `very`, `many`, `too`], why: `"Much" makes a comparative stronger: "much smarter".` }] }
+];
+
+const R = [
+  { id: 'F7R1', title: 'Cooking Club for Teens', kind: 'Advertisement', level: 'A2-B1', pos: 'CADBA',
+    text: [
+      `Do you want to learn how to cook real meals, not just instant noodles? Join the Cooking Club for Teens at the Chía Community Center! This eight-week course is for young people aged twelve to sixteen. No experience is needed.`,
+      `What you'll learn: In each class, you'll prepare a complete dish from start to finish, such as arepas, vegetable soup, homemade pasta or chocolate cake. You'll also learn how to use knives safely, how to plan a balanced meal and how to keep a kitchen clean.`,
+      `When: Saturdays from 9:00 a.m. to 11:30 a.m., starting March 2.`,
+      `Cost: 180,000 pesos for the full course. All ingredients are included. Students who bring a friend who also signs up will get 20,000 pesos off.`,
+      `What to bring: An apron, a container to take your food home and a notebook for recipes. Please tie back long hair and wear closed shoes. Tell us when you sign up if you have any food allergies.`],
+    questions: [
+      { type: `Main idea`, q: `What is the advertisement for?`, o: [`A cooking course for young people`, `A new restaurant in Chía`, `A cookbook for teenagers`, `A cooking competition`], why: `It describes an eight-week cooking course for ages twelve to sixteen.` },
+      { type: `Detail`, q: `Who can join the course?`, o: [`People aged twelve to sixteen`, `Only experienced cooks`, `Adults and children of all ages`, `Students from one school only`], why: `"This eight-week course is for young people aged twelve to sixteen."` },
+      { type: `Detail`, q: `How can a student pay less?`, o: [`By bringing a friend who also signs up`, `By bringing their own ingredients`, `By coming only on some Saturdays`, `By signing up before March 2`], why: `"Students who bring a friend who also signs up will get 20,000 pesos off."` },
+      { type: `Vocabulary`, q: `The word "balanced" in paragraph 2 is closest in meaning to`, o: [`healthy, with the right mix of foods`, `very heavy`, `easy to cook`, `expensive`], why: `A balanced meal has a good mix of different kinds of food.` },
+      { type: `Inference`, q: `Why should students tell the center about food allergies?`, o: [`So they can stay safe while cooking and eating`, `So they can get a lower price`, `So they can choose their recipes`, `So they don't need an apron`], why: `Allergies can make people sick, so the teachers need to know.` }] },
+  { id: 'F7R2', title: 'The Night of the Blackout', kind: 'Narrative', level: 'B1', pos: 'DBCADB',
+    text: [
+      `Sebastián was in the middle of an online game with his friends when the screen went black. At the same moment, the fridge stopped humming and the streetlights outside disappeared. The whole neighborhood was dark.`,
+      `"It's a blackout," his mother said, lighting a candle. "The power company says it could last all night." Sebastián groaned. His phone had only ten percent battery, and there was no Wi-Fi. What was he supposed to do for a whole evening?`,
+      `His grandfather, who lived with them, chuckled. "When I was your age, we had electricity only a few hours a day," he said. "Come, I'll show you what we did." He took an old deck of cards from a drawer and taught Sebastián a game called "carta mayor." Then his mother brought out some guava and cheese, and his little sister joined them on the floor.`,
+      `Later, they went up to the roof. Without the city lights, the sky was full of stars that Sebastián had never seen before. His grandfather pointed out the Southern Cross and told stories about his childhood on a farm in Boyacá. Sebastián had heard some of them before, but he had never really listened.`,
+      `The lights came back on just after midnight. Sebastián's phone buzzed with messages from his friends, but he ignored them. "Grandpa," he said, "can we play cards again tomorrow, even if the lights are on?"`],
+    questions: [
+      { type: `Detail`, q: `What was Sebastián doing when the blackout began?`, o: [`Playing an online game`, `Doing his homework`, `Eating dinner`, `Watching the stars`], why: `"Sebastián was in the middle of an online game with his friends."` },
+      { type: `Inference`, q: `Why did Sebastián groan when his mother spoke?`, o: [`He thought the evening would be boring`, `He was afraid of the dark`, `He was hungry`, `He had lost his game`], why: `He wondered, "What was he supposed to do for a whole evening?"` },
+      { type: `Vocabulary`, q: `The word "chuckled" in paragraph 3 is closest in meaning to`, o: [`laughed quietly`, `shouted angrily`, `cried softly`, `spoke slowly`], why: `The grandfather laughs gently at Sebastián's reaction.` },
+      { type: `Detail`, q: `Why could Sebastián see so many stars?`, o: [`There were no city lights`, `He used a telescope`, `They were on a farm in Boyacá`, `The moon was very bright`], why: `"Without the city lights, the sky was full of stars."` },
+      { type: `Detail`, q: `What did the grandfather do on the roof?`, o: [`He told stories about his childhood`, `He taught a new card game`, `He fixed the electricity`, `He called the power company`], why: `He "told stories about his childhood on a farm in Boyacá."` },
+      { type: `Inference`, q: `How has Sebastián changed by the end of the story?`, o: [`He has learned to enjoy time with his family`, `He has decided to stop using his phone forever`, `He has become afraid of blackouts`, `He has lost interest in his friends`], why: `He ignores his messages and wants to play cards with his grandfather again.` }] },
+  { id: 'F7R3', title: 'The Animal That Never Grows Up', kind: 'Academic (science)', level: 'B1-B2', pos: 'BACDBAC',
+    text: [
+      `The axolotl is a strange and charming creature. About twenty-five centimeters long, it has a wide head, tiny eyes and a permanent smile. Feathery pink or red branches stick out from both sides of its head. These are its gills, which it uses to breathe underwater.`,
+      `Although it looks like a fish, the axolotl is actually an amphibian, like frogs and salamanders. Most amphibians go through a big change called metamorphosis. A tadpole, for example, loses its tail and grows legs and lungs to become a frog that can live on land. The axolotl, however, usually never goes through this change. It keeps its gills and spends its whole life in the water, looking like a baby even when it is an adult.`,
+      `The most amazing thing about axolotls is their ability to regenerate. If an axolotl loses a leg, it can grow a completely new one, with bones, muscles and nerves, in just a few weeks. It can even repair parts of its heart, eyes and brain. Scientists study axolotls closely, hoping to learn secrets that might one day help humans heal from serious injuries.`,
+      `Sadly, axolotls are in danger in the wild. They live naturally in only one place: the lakes and canals of Xochimilco, near Mexico City. As the city has grown, the water has become polluted, and fish that were brought into the lakes eat young axolotls. Today, there are millions of axolotls in laboratories and homes around the world, but very few remain in their natural home.`],
+    questions: [
+      { type: `Main idea`, q: `What is the passage mainly about?`, o: [`The unusual features of the axolotl and the dangers it faces`, `How frogs go through metamorphosis`, `The canals of Mexico City`, `How to keep an axolotl as a pet`], why: `The passage describes its appearance, its lack of metamorphosis, regeneration and threats.` },
+      { type: `Detail`, q: `What does an axolotl use its gills for?`, o: [`To breathe underwater`, `To catch food`, `To swim faster`, `To scare other animals`], why: `"These are its gills, which it uses to breathe underwater."` },
+      { type: `Detail`, q: `How is the axolotl different from most amphibians?`, o: [`It usually does not go through metamorphosis`, `It lives only on land`, `It has no legs`, `It breathes with lungs from birth`], why: `"The axolotl, however, usually never goes through this change."` },
+      { type: `Vocabulary`, q: `The word "regenerate" in paragraph 3 is closest in meaning to`, o: [`grow body parts again`, `change color`, `breathe air`, `swim quickly`], why: `The paragraph explains that it can grow a completely new leg.` },
+      { type: `Detail`, q: `Why do scientists study axolotls?`, o: [`They hope to learn how to help humans heal`, `They want to stop pollution in Mexico City`, `They want to make them grow bigger`, `They want to teach them to live on land`], why: `"Hoping to learn secrets that might one day help humans heal from serious injuries."` },
+      { type: `Reference`, q: `The word "It" in paragraph 3 ("It can even repair parts of its heart") refers to`, o: [`an axolotl`, `a leg`, `a nerve`, `a few weeks`], why: `The axolotl is the animal that can repair its heart, eyes and brain.` },
+      { type: `Inference`, q: `What can be inferred about axolotls in the wild?`, o: [`They could disappear from their natural home`, `They are more common than ever`, `They live in many countries`, `They are not affected by the city`], why: `"Very few remain in their natural home," and they are in danger.` }] }
+];
+
+export default { id: 7, L, G, R };

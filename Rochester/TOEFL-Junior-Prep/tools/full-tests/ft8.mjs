@@ -1,0 +1,157 @@
+// Full 60 minute Test 8 content. The CORRECT option is written first; pos gives the letter it moves to (see build-full-tests.mjs).
+const L = [
+  { id: 'F8-01', type: 'Teacher instructions · art teacher', pos: 'D',
+    turns: [['Ms. Park', `This week, we're making masks inspired by the Barranquilla Carnival. First, you'll cover a balloon with strips of newspaper and glue. It has to dry for two full days before you can paint it, so today we'll only do the paper part. Please write your name on the balloon with a marker before you start, or you won't know which mask is yours on Thursday.`]],
+    questions: [{ q: `Why should students write their names on the balloons?`, o: [`So they can find their own masks later`, `So the teacher can grade them today`, `So the balloons dry faster`, `So they can take them home`], why: `"Write your name on the balloon ... or you won't know which mask is yours on Thursday."` }] },
+  { id: 'F8-02', type: 'School announcement', pos: 'B',
+    turns: [['Announcer', `Attention, please. The city water company will be repairing pipes in our neighborhood this Wednesday. There will be no water in the school from twelve o'clock, so classes will end at eleven thirty, and lunch will not be served. The school buses will leave at eleven forty-five. Please tell your parents so they can pick you up early if you don't take the bus.`]],
+    questions: [{ q: `Why will classes end early on Wednesday?`, o: [`There will be no water at the school`, `The buses need to be repaired`, `The teachers have a meeting`, `The cafeteria is closed for cleaning`], why: `"There will be no water in the school from twelve o'clock, so classes will end at eleven thirty."` }] },
+  { id: 'F8-03', type: 'Short talk · coach', pos: 'A',
+    turns: [['Coach Silva', `Welcome to the running club. Our goal is for everyone to run five kilometers without stopping by the end of the term. Don't worry if you can't run very far now. Each week, we'll run a little more and walk a little less. The most important thing is to come every Tuesday and Thursday. If you miss a lot of practices, it will be much harder to reach the goal.`]],
+    questions: [{ q: `What does the coach say is most important?`, o: [`Coming to every practice`, `Running very fast`, `Buying good shoes`, `Running five kilometers on the first day`], why: `"The most important thing is to come every Tuesday and Thursday."` }] },
+  { id: 'F8-04', type: 'Short talk · English teacher', pos: 'C',
+    turns: [['Ms. Grant', `Your presentations start tomorrow. Each of you will have three minutes, and I'll ring a bell when you have thirty seconds left. You can use pictures on the screen, but please don't put whole paragraphs on your slides, and don't read from your notes. Look at your classmates and talk to them. I'll pick names at random, so everyone needs to be ready tomorrow.`]],
+    questions: [{ q: `Why does everyone need to be ready tomorrow?`, o: [`The teacher will choose names at random`, `All presentations are tomorrow`, `The bell will ring early`, `The slides must be sent tomorrow`], why: `"I'll pick names at random, so everyone needs to be ready tomorrow."` }] },
+  { id: 'F8-05', type: 'Short talk · school nurse', pos: 'D',
+    turns: [['Nurse', `Next Monday, a team of dentists will visit our school to check everyone's teeth. The checkup is free and only takes about five minutes. Your parents need to sign the permission form I'm handing out today. If you don't bring the signed form back by Friday, the dentists won't be able to check your teeth. Please remember to brush your teeth well on Monday morning.`]],
+    questions: [{ q: `What must students do by Friday?`, o: [`Bring back a signed form`, `Visit a dentist`, `Pay for the checkup`, `Buy a new toothbrush`], why: `"If you don't bring the signed form back by Friday, the dentists won't be able to check your teeth."` }] },
+  { id: 'F8-06', type: 'Teacher instructions · technology teacher', pos: 'B',
+    turns: [['Mr. Hale', `From today, the class tablets will be kept in this charging cart. At the beginning of class, take the tablet with your number on it. At the end, put it back in the same slot and connect the cable. If you forget to connect it, the tablet will have no battery for the next class, and another student won't be able to use it.`]],
+    questions: [{ q: `What will happen if a student forgets to connect the cable?`, o: [`The next student will have a tablet with no battery`, `The tablet will be broken`, `The student will lose his or her number`, `The cart will not lock`], why: `"The tablet will have no battery for the next class, and another student won't be able to use it."` }] },
+  { id: 'F8-07', type: 'Conversation · brother and sister', pos: 'CAD',
+    turns: [['Sofia', `Mateo, Dad's birthday is on Sunday. Let's bake him a cake ourselves this year.`], ['Mateo', `Good idea. But we've never baked anything. Isn't it difficult?`],
+      ['Sofia', `Not really. Grandma gave me her recipe for carrot cake. Dad loves it. We just have to follow the steps carefully.`], ['Mateo', `Okay. Do we have everything we need?`],
+      ['Sofia', `We have flour, eggs and sugar. But we need carrots, nuts and cream cheese for the top.`], ['Mateo', `I can buy those at the store after school tomorrow. But where can we bake it without Dad seeing?`],
+      ['Sofia', `He plays soccer every Saturday morning. We can bake it then and hide it at Mrs. López's apartment next door.`]],
+    questions: [
+      { q: `Why is Mateo worried at first?`, o: [`They have never baked before`, `Their father doesn't like cake`, `They don't have a recipe`, `They have no money`], why: `"We've never baked anything. Isn't it difficult?"` },
+      { q: `What will Mateo do tomorrow?`, o: [`Buy some ingredients`, `Bake the cake`, `Call his grandmother`, `Play soccer with his father`], why: `"I can buy those at the store after school tomorrow."` },
+      { q: `Why will they bake the cake on Saturday morning?`, o: [`Their father will be out playing soccer`, `The store is closed on Sunday`, `Their grandmother can help them then`, `It needs a whole day to cool`], why: `"He plays soccer every Saturday morning. We can bake it then."` }] },
+  { id: 'F8-08', type: 'Conversation · student and librarian', pos: 'ABC',
+    turns: [['Leo', `Excuse me. Can I print a poster here? It's for my history project.`], ['Librarian', `Yes, you can. How big is it?`],
+      ['Leo', `It's supposed to be large, like the size of a school board.`], ['Librarian', `I'm afraid our printer only prints normal pages. For a big poster, you'd need to go to the copy shop across the street. But you could print it in parts here and stick them together.`],
+      ['Leo', `How many pages would that be?`], ['Librarian', `For that size, probably nine pages, three across and three down. Each color page costs five hundred pesos.`],
+      ['Leo', `That's much cheaper than the copy shop. I'll do that. Can I use the computer by the window?`], ['Librarian', `Sure. Just log in with your student number.`]],
+    questions: [
+      { q: `What does Leo want to do?`, o: [`Print a large poster`, `Borrow a history book`, `Make copies of his notes`, `Buy a school board`], why: `"Can I print a poster here? ... It's supposed to be large."` },
+      { q: `What does the librarian suggest?`, o: [`Printing the poster in parts`, `Making the poster smaller`, `Drawing the poster by hand`, `Printing it in black and white`], why: `"You could print it in parts here and stick them together."` },
+      { q: `Why does Leo decide to print at the library?`, o: [`It is cheaper than the copy shop`, `The copy shop is closed`, `The library printer is bigger`, `He doesn't have time to cross the street`], why: `"That's much cheaper than the copy shop. I'll do that."` }] },
+  { id: 'F8-09', type: 'Academic talk · biology', pos: 'BDAC',
+    turns: [['Ms. Rivera', `Spider silk is one of the most amazing materials in nature. For its weight, it is stronger than steel, and it can stretch much more than nylon without breaking. Spiders make silk inside their bodies as a liquid. When it comes out through small tubes at the back of the spider's body, called spinnerets, it is pulled and turns into a solid thread.`],
+      ['Ms. Rivera', `Most spiders can produce several kinds of silk, each for a different job. Some silk is dry and strong, used for the frame of a web or for a safety line that the spider hangs from. Other silk is sticky, used to catch insects. Spiders also use silk to wrap their prey and to protect their eggs.`],
+      ['Ms. Rivera', `Some young spiders even use silk to travel. They climb to a high place, let out long threads and are carried away by the wind, sometimes for hundreds of kilometers. This is called ballooning. Scientists have tried for years to produce spider silk in factories, because it could be used for things like medical stitches and light, strong clothing. However, it is still very difficult to copy what a small spider does so easily.`]],
+    questions: [
+      { q: `What is the talk mainly about?`, o: [`Spider silk and how spiders use it`, `Why people are afraid of spiders`, `How steel is made`, `Different kinds of insects`], why: `The talk explains how silk is made, its kinds and its uses.` },
+      { q: `What happens to the silk when it comes out of the spinnerets?`, o: [`It turns into a solid thread`, `It becomes a liquid`, `It changes color`, `It loses its strength`], why: `"When it comes out ... it is pulled and turns into a solid thread."` },
+      { q: `What is sticky silk used for?`, o: [`Catching insects`, `Building the frame of the web`, `Hanging from a safety line`, `Traveling in the wind`], why: `"Other silk is sticky, used to catch insects."` },
+      { q: `Why have scientists tried to make spider silk in factories?`, o: [`It could be used for useful products`, `Spiders are disappearing`, `It is cheaper than nylon`, `They want to feed spiders`], why: `"It could be used for things like medical stitches and light, strong clothing."` }] },
+  { id: 'F8-10', type: 'Academic talk · history', pos: 'CADB',
+    turns: [['Mr. Ortiz', `Today let's talk about money. Thousands of years ago, there was no money at all. People traded: a farmer might give a bag of corn to get a pair of sandals. This is called barter. The problem was that the shoemaker might not need corn. So, over time, people began to use objects that almost everyone wanted, such as salt, shells or cattle, to pay for things.`],
+      ['Mr. Ortiz', `Around 600 BC, in a kingdom called Lydia, in what is now Turkey, people started making metal coins with a picture stamped on them. The picture showed that the coin had an official value. Coins were small, didn't go bad and were easy to count, so the idea spread quickly.`],
+      ['Mr. Ortiz', `Paper money came later, in China, about a thousand years ago. Merchants found that carrying heavy bags of coins on long trips was difficult and dangerous, so they left their coins with a trusted person and received a paper receipt instead. Eventually, the government began printing official paper money. Today, of course, much of our money isn't paper or metal at all. It's just numbers on a screen.`]],
+    questions: [
+      { q: `What is the talk mainly about?`, o: [`The history of money`, `How to save money`, `The kingdom of Lydia`, `Trade between China and Turkey`], why: `The talk goes from barter to coins to paper money and digital money.` },
+      { q: `What was the main problem with barter?`, o: [`The other person might not want what you had`, `It was against the law`, `Corn was too expensive`, `There were no markets`], why: `"The problem was that the shoemaker might not need corn."` },
+      { q: `Why did coins become popular?`, o: [`They were small, lasted and were easy to count`, `They were made of paper`, `Only kings could use them`, `They had no pictures`], why: `"Coins were small, didn't go bad and were easy to count."` },
+      { q: `Why did merchants in China start using paper receipts?`, o: [`Carrying coins on long trips was hard and dangerous`, `They had run out of metal`, `The government stopped making coins`, `Paper was more valuable than gold`], why: `"Carrying heavy bags of coins on long trips was difficult and dangerous."` }] }
+];
+
+const G = [
+  { id: 'F8G1', title: 'A Letter to Aunt Marta', kind: 'Letter', pos: 'CADB',
+    text: `Dear Aunt Marta,\n\nI'm sorry I {1} to you for so long. We moved to Chía in January, and I started at a new school. At first I didn't know anyone, but now I have two good friends, Laura and Felipe. The school is bigger {2} my old one, and it has a swimming pool! My favorite subject is still science. Next month, we {3} a trip to a nature reserve. Mom says you might visit us in April. I really hope you {4} come!\n\nLove,\nNatalia`,
+    blanks: [
+      { o: [`haven't written`, `don't write`, `didn't write`, `am not writing`], why: `"For so long" (up to now) uses the present perfect.` },
+      { o: [`than`, `that`, `as`, `then`], why: `A comparative + "than": "bigger than".` },
+      { o: [`are taking`, `took`, `have taken`, `take it`], why: `A planned future arrangement: present continuous.` },
+      { o: [`can`, `can to`, `are able`, `could to`], why: `A modal is followed by the base verb: "can come".` }] },
+  { id: 'F8G2', title: 'Dance Classes', kind: 'Notice', pos: 'ADCBC',
+    text: `The Arts Department is happy to offer free dance classes this semester. Students can choose between salsa, hip-hop and traditional Colombian dances such as cumbia. Classes {1} in the multipurpose room from 3:30 to 4:30 p.m. Salsa is on Mondays, hip-hop on Wednesdays and cumbia on Fridays. You can sign up for more than one class, {2} space is limited to twenty students per class. Wear comfortable clothes and shoes {3} you can move easily in. At the end of the semester, each group will perform at the school festival, {4} parents and friends are invited. To sign up, write your name on the list outside the Arts office {5} March 15.`,
+    blanks: [
+      { o: [`take place`, `takes place`, `taking place`, `are taken place`], why: `The subject "classes" is plural: "take place".` },
+      { o: [`but`, `so`, `or`, `because`], why: `"But" shows a contrast: you can sign up, but space is limited.` },
+      { o: [`that`, `who`, `what`, `where`], why: `"That" refers to things (clothes and shoes).` },
+      { o: [`to which`, `which`, `who`, `whose`], why: `"Invited to the festival" → "to which parents and friends are invited".` },
+      { o: [`before`, `until`, `since`, `ago`], why: `"Before March 15" means not later than that date.` }] },
+  { id: 'F8G3', title: 'Do You Have My Umbrella?', kind: 'Text message', pos: 'BDAC',
+    text: `Hi Camilo, I think I left my umbrella in your backpack after the bus trip yesterday. It's black {1} a wooden handle. Could you bring it to school tomorrow? It's {2} to rain all week, and I don't have another one. If you can't find it, don't worry; it {3} be in the bus. I'll ask the driver. Thanks a lot, and see you in math class, {4} is at 8:00!\nMariana`,
+    blanks: [
+      { o: [`with`, `of`, `and`, `has`], why: `"With" describes a part of something: with a wooden handle.` },
+      { o: [`going`, `goes`, `go`, `gone`], why: `"It's going to rain" expresses a prediction.` },
+      { o: [`might`, `must to`, `should to`, `can to`], why: `"Might" + base verb shows possibility.` },
+      { o: [`which`, `who`, `where`, `what`], why: `", which" adds information about a thing (math class).` }] },
+  { id: 'F8G4', title: 'Used Uniform Sale', kind: 'Announcement', pos: 'DBCADB',
+    text: `Have your children grown out of their school uniforms? The Parents' Association will hold its used uniform sale on Saturday, April 6, from 9:00 a.m. to 1:00 p.m. in the school cafeteria. Parents can donate uniforms that {1} in good condition, without holes or stains. Donations can be left at the front desk {2} Monday and Thursday of next week. All items {3} for between 5,000 and 20,000 pesos, which is much cheaper than buying them new. Sweaters and jackets, {4} are usually the most expensive items, are especially welcome. All the money will be used to buy new sports equipment for the school. Please come early, as the most popular sizes usually sell out {5} the first hour. Only cash will be accepted, {6} please bring small bills.`,
+    blanks: [
+      { o: [`are`, `is`, `be`, `being`], why: `"Uniforms" is plural: "that are in good condition".` },
+      { o: [`between`, `among`, `from`, `during`], why: `"Between Monday and Thursday".` },
+      { o: [`will be sold`, `will sell`, `sold`, `are selling`], why: `The items receive the action: passive "will be sold".` },
+      { o: [`which`, `who`, `that`, `what`], why: `A non-defining clause about things, with commas: ", which".` },
+      { o: [`within`, `among`, `inside of`, `along`], why: `"Within the first hour" means before the first hour ends.` },
+      { o: [`so`, `but`, `because`, `although`], why: `"So" shows the result: bring small bills.` }] },
+  { id: 'F8G5', title: 'The Tree House', kind: 'Part of a short story', pos: 'ACDBCAD',
+    text: `For years, Tomás and his cousin Ana had dreamed of building a tree house in the big avocado tree behind their grandparents' house. The summer they turned thirteen, their grandfather finally said yes, but only if they {1} the plan with him first. They spent a week drawing designs and measuring the branches. Their grandfather showed them {2} to choose strong wood and how to use a hammer without hitting their fingers. Building it was harder than they {3}. Some boards were too short, and the first ladder broke as soon as Ana stepped on it. One afternoon it rained so hard that they had to stop for two days. But they did not give {4}. After three weeks, the tree house was finished. It was small, with a window that looked out over the coffee plants and a roof {5} of old metal sheets. The first night, they slept up there with sleeping bags and a flashlight. They listened to the frogs and talked until midnight. "This is the best thing we {6} built," Ana whispered. Tomás agreed. It was not perfect, but every board in it had a story, and they had made it {7}.`,
+    blanks: [
+      { o: [`discussed`, `discuss`, `will discuss`, `are discussing`], why: `In a past "if" condition after "said", use the past: "discussed".` },
+      { o: [`how`, `what`, `which`, `why`], why: `"How to choose" = the way to choose.` },
+      { o: [`had expected`, `have expected`, `expect`, `will expect`], why: `Before the time of building: past perfect "had expected".` },
+      { o: [`up`, `in`, `out`, `off`], why: `"Give up" means stop trying.` },
+      { o: [`made`, `making`, `makes`, `to make`], why: `"A roof made of" = a roof that was made of (passive meaning).` },
+      { o: [`have ever`, `ever have`, `had never`, `never have`], why: `"The best thing we have ever built".` },
+      { o: [`themselves`, `them`, `theirs`, `itself`], why: `"Made it themselves" = without help.` }] },
+  { id: 'F8G6', title: 'Why Do We Get Hiccups?', kind: 'Magazine article', pos: 'BDACDBCA',
+    text: `Almost everyone has had hiccups. They usually start without warning and can be very annoying, especially in a quiet classroom. But {1} exactly causes them? Below your lungs there is a large, flat muscle called the diaphragm. Normally, it moves down smoothly when you breathe in. Sometimes, however, it suddenly tightens for {2} reason. Air rushes into your lungs, and a small flap in your throat snaps shut. That quick closing {3} the "hic" sound. Hiccups can be caused by eating too quickly, drinking soda or feeling excited or nervous. Most cases {4} after a few minutes. People have invented many strange cures, such as holding their breath, drinking water upside down or {5} someone to scare them. Doctors say that some of these may help a little, because they change your breathing. Interestingly, scientists are not completely sure {6} we hiccup at all. One theory is that hiccups helped baby mammals remove air from their stomachs {7} drinking milk. Even babies hiccup before they are born. In rare cases, hiccups can last for days, and people who have that problem should see a doctor. The record belongs to an American man {8} hiccupped for sixty-eight years!`,
+    blanks: [
+      { o: [`what`, `who`, `which`, `how`], why: `"What causes them?" asks about the thing that causes hiccups.` },
+      { o: [`no`, `any`, `none`, `nothing`], why: `"For no reason" means without any cause.` },
+      { o: [`makes`, `make`, `making`, `is made`], why: `"That quick closing" is singular and does the action: "makes".` },
+      { o: [`stop`, `stops`, `stopping`, `are stopped`], why: `"Most cases" is plural: "stop".` },
+      { o: [`asking`, `ask`, `asked`, `to asking`], why: `Parallel with "holding" and "drinking": the -ing form.` },
+      { o: [`why`, `what`, `which`, `who`], why: `"Why we hiccup" asks about the reason.` },
+      { o: [`while`, `during`, `meanwhile`, `when they`], why: `"While drinking milk" = during the time they drink.` },
+      { o: [`who`, `which`, `whose`, `where`], why: `"Who" refers to a person (a man).` }] }
+];
+
+const R = [
+  { id: 'F8R1', title: 'Bike Rental at the Park', kind: 'Information sign', level: 'A2-B1', pos: 'DACBD',
+    text: [
+      `Explore Parque del Lago on two wheels! Our rental station near the main entrance has bikes for adults and children, tandem bikes for two people and bikes with seats for small children.`,
+      `Prices: Regular bikes cost 10,000 pesos per hour. Tandem bikes cost 18,000 pesos per hour. If you rent for three hours or more, the fourth hour is free.`,
+      `To rent a bike, you must show an ID card. Children under fifteen can only rent a bike if an adult rents one too. A helmet is included with every bike, and everyone must wear one while riding.`,
+      `Please ride only on the red bike path, not on the grass or the walking paths. The speed limit in the park is 15 kilometers per hour. If your bike has a problem, call the number on the handlebars, and we will bring you another one.`,
+      `Bikes must be returned by 5:30 p.m. Late returns are charged an extra 15,000 pesos.`],
+    questions: [
+      { type: `Main idea`, q: `What is the purpose of this sign?`, o: [`To give information about renting bikes in a park`, `To sell bicycles`, `To announce a bike race`, `To explain how to repair a bike`], why: `It gives prices, rules and times for renting bikes.` },
+      { type: `Detail`, q: `How much does a tandem bike cost per hour?`, o: [`18,000 pesos`, `10,000 pesos`, `15,000 pesos`, `It is free`], why: `"Tandem bikes cost 18,000 pesos per hour."` },
+      { type: `Inference`, q: `A family rents a regular bike for four hours. How many hours do they pay for?`, o: [`Three`, `Four`, `Two`, `One`], why: `"If you rent for three hours or more, the fourth hour is free."` },
+      { type: `Detail`, q: `What should riders do if their bike has a problem?`, o: [`Call the number on the handlebars`, `Ride back to the entrance`, `Leave it on the grass`, `Fix it themselves`], why: `"Call the number on the handlebars, and we will bring you another one."` },
+      { type: `Detail`, q: `Where are people allowed to ride?`, o: [`Only on the red bike path`, `Anywhere in the park`, `On the grass and the walking paths`, `Only near the entrance`], why: `"Please ride only on the red bike path."` }] },
+  { id: 'F8R2', title: 'The Chess Tournament', kind: 'Narrative', level: 'B1', pos: 'BCADCA',
+    text: [
+      `Juliana had been in the school chess club for only four months when Mr. Hale asked her to play in the regional tournament. "But I'm not good enough," she said. "The others have played for years." Mr. Hale just smiled. "You think carefully before every move. That's what matters most."`,
+      `The tournament was held in a large hall in Tunja. Dozens of tables stood in long rows, and the only sound was the soft tapping of chess clocks. Juliana's hands were cold as she sat down for her first game. Her opponent was a tall boy who seemed very confident. He moved quickly, almost without looking at the board.`,
+      `For the first few moves, Juliana followed his speed and soon lost a knight. She felt her face turn red. Then she remembered Mr. Hale's words. She took a deep breath and forced herself to slow down. Before each move, she asked herself, "What is he planning?" Slowly, she won back her piece. Then, twenty minutes later, she saw an opportunity. With her queen and a rook, she trapped his king. "Checkmate," she said quietly.`,
+      `Juliana won two more games that day and lost two. She did not win a trophy, but she finished eighth out of forty players, the best result of anyone from her school. On the bus home, Mr. Hale handed her a small notebook. "For writing down your games," he said. "Next year, we'll study them together."`],
+    questions: [
+      { type: `Detail`, q: `Why didn't Juliana want to play in the tournament at first?`, o: [`She didn't think she was good enough`, `She was busy that day`, `She didn't like traveling`, `She had never played chess`], why: `"But I'm not good enough," she said.` },
+      { type: `Detail`, q: `According to Mr. Hale, what is Juliana's best quality as a player?`, o: [`She thinks carefully before every move`, `She plays very fast`, `She has played for many years`, `She is never nervous`], why: `"You think carefully before every move. That's what matters most."` },
+      { type: `Inference`, q: `Why did Juliana lose a knight early in the first game?`, o: [`She played too fast, like her opponent`, `She didn't know the rules`, `Her clock stopped`, `She was distracted by the noise`], why: `"She followed his speed and soon lost a knight." Then she slowed down.` },
+      { type: `Vocabulary`, q: `The word "opportunity" in paragraph 3 is closest in meaning to`, o: [`a good chance`, `a mistake`, `a rule`, `a problem`], why: `She saw a chance to win and trapped the king.` },
+      { type: `Detail`, q: `What was Juliana's final result?`, o: [`She finished eighth out of forty players`, `She won a trophy`, `She won all her games`, `She finished last`], why: `"She finished eighth out of forty players."` },
+      { type: `Inference`, q: `What does Mr. Hale's gift suggest?`, o: [`He wants to help her improve for next year`, `He is disappointed with her result`, `He wants her to stop playing chess`, `He thinks she should write stories`], why: `"Next year, we'll study them together."` }] },
+  { id: 'F8R3', title: 'The Pink Dolphins of the Amazon', kind: 'Academic (science)', level: 'B1-B2', pos: 'CBDACBD',
+    text: [
+      `In the rivers of the Amazon, near Leticia and in neighboring Brazil and Peru, lives one of the most unusual dolphins in the world: the Amazon river dolphin, also called the pink dolphin or "bufeo." It is the largest river dolphin, and adult males can grow up to two and a half meters long.`,
+      `As their name suggests, many of these dolphins are pink. Young dolphins are born gray, and they slowly become pinker as they grow older. Scientists believe the color comes partly from scars on their skin, which is why males, which fight more often, are usually pinker than females.`,
+      `Amazon river dolphins are well adapted to their environment. During the rainy season, the rivers flood the forest, and the dolphins swim between the trunks of the trees looking for fish. Unlike ocean dolphins, the bones in their necks are not joined together, so they can turn their heads from side to side, which helps them move around branches. Because the water is often muddy, their eyesight is not very useful. Instead, they use echolocation: they make clicking sounds and listen for the echoes to find their food.`,
+      `In many Amazon communities, there are legends about the pink dolphin. One popular story says that at night, the dolphin can turn into a handsome young man who attends village parties. Because of these stories, people traditionally did not hunt the dolphins. Unfortunately, today they face new threats, such as pollution from mining, fishing nets and dams that block the rivers. Their numbers are decreasing, and they are now considered an endangered species.`],
+    questions: [
+      { type: `Main idea`, q: `What is the passage mainly about?`, o: [`The features, behavior and problems of the Amazon river dolphin`, `How to visit Leticia`, `Legends of the Amazon`, `The differences between all types of dolphins`], why: `The passage describes the dolphin's color, adaptations, legends and threats.` },
+      { type: `Detail`, q: `What color are young Amazon river dolphins?`, o: [`Gray`, `Pink`, `White`, `Black`], why: `"Young dolphins are born gray."` },
+      { type: `Inference`, q: `Why are male dolphins usually pinker than females?`, o: [`They fight more and have more scars`, `They eat more fish`, `They are older`, `They swim in cleaner water`], why: `The color comes partly from scars, and males fight more often.` },
+      { type: `Detail`, q: `How do the dolphins find food in muddy water?`, o: [`By making clicking sounds and listening for echoes`, `By using their excellent eyesight`, `By following other fish`, `By swimming near the surface`], why: `"They use echolocation: they make clicking sounds and listen for the echoes."` },
+      { type: `Vocabulary`, q: `The word "adapted" in paragraph 3 is closest in meaning to`, o: [`suited`, `opposed`, `unknown`, `attached`], why: `The dolphins are well suited to life in the flooded forest.` },
+      { type: `Detail`, q: `How did legends help the pink dolphin in the past?`, o: [`People did not hunt them`, `People fed them at parties`, `People built dams for them`, `People moved them to the ocean`], why: `"Because of these stories, people traditionally did not hunt the dolphins."` },
+      { type: `Detail`, q: `Which is NOT mentioned as a threat to the dolphins today?`, o: [`Tourists feeding them`, `Pollution from mining`, `Fishing nets`, `Dams`], why: `The threats listed are pollution from mining, fishing nets and dams.` }] }
+];
+
+export default { id: 8, L, G, R };
