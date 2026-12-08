@@ -92,12 +92,13 @@ const tnum = s => s.t || (s.test ? 1 : s.test2 ? 2 : s.test3 ? 3 : 0);   // whic
     sets.forEach(s => state[s.id] = { answers: {}, saved: false });
     let cur = Math.max(0, sets.findIndex(s => s.id === params.get('set')));
     let started = !testMode, submitted = false, secondsLeft = TEST_MINUTES * 60, timerId = null;
+    let order = testMode ? {} : null;   // timed test: shuffled options per question (saved with the draft)
     const L = 'ABCD';
     const KEY = testMode ? (testNo === '1' ? 'reading:test' : 'reading:test' + testNo) : null;   // score key, also used for the saved draft
     function persist() {
         if (!KEY || !started) return;
         const answers = {}; sets.forEach(s => answers[s.id] = state[s.id].answers);
-        tjDraft.save(KEY, { answers, cur, secondsLeft, submitted });
+        tjDraft.save(KEY, { answers, cur, secondsLeft, submitted, order });
     }
 
     const feedbackOn = () => !testMode || submitted;
@@ -146,16 +147,17 @@ const tnum = s => s.t || (s.test ? 1 : s.test2 ? 2 : s.test3 ? 3 : 0);   // whic
         const hasText = mod === 'reading';
         let q = '';
         if (testMode && submitted && cur === 0 && !st.shownTop) {}
-        if (testMode && submitted) q += `<div class="result"><div>Your test score</div><strong>${totalCorrect()} / ${totalQ()}</strong>${tjBadgeHtml(totalCorrect(), totalQ())}<div>Review each text to see explanations.</div><button class="btn ghost" id="retakeT">Retake test</button></div>`;
+        if (testMode && submitted) q += `<div class="result"><div>Your test score</div><strong>${totalCorrect()} / ${totalQ()}</strong>${tjBadgeHtml(totalCorrect(), totalQ())}${tjLeavesHtml(KEY)}<div>Review each text to see explanations.</div><button class="btn ghost" id="retakeT">Retake test</button></div>`;
         items.forEach((it, i) => {
             const ch = st.answers[i];
             q += `<div class="q">${it.type ? `<span class="qtype">${it.type}</span>` : ''}<div class="q-text">${i + 1}. ${it.q.replace(/____/g, '&#95;&#95;&#95;&#95;&#95;')}</div>`;
-            it.o.forEach((o, j) => {
+            tjOrder(order, s.id + ':' + i, it.o).forEach((j, pos) => {
+                const o = it.o[j];
                 let cls = 'opt';
                 if (fb && ch !== undefined) { if (j === it.a) cls += ' right'; else if (j === ch) cls += ' wrong'; }
                 else if (ch === j) cls += ' sel';
                 const locked = fb && ch !== undefined;
-                q += `<button class="${cls}" data-i="${i}" data-j="${j}" ${locked ? 'disabled' : ''}><span class="letter">${L[j]}</span><span>${o}</span></button>`;
+                q += `<button class="${cls}" data-i="${i}" data-j="${j}" ${locked ? 'disabled' : ''}><span class="letter">${L[pos]}</span><span>${o}</span></button>`;
             });
             if (fb && ch !== undefined) q += `<div class="why">${ch === it.a ? 'Correct! ' : 'Not quite. '}${it.why || ''}</div>`;
             q += '</div>';
@@ -182,7 +184,7 @@ const tnum = s => s.t || (s.test ? 1 : s.test2 ? 2 : s.test3 ? 3 : 0);   // whic
         bind('nextSet', () => { cur++; render(); });
         bind('prevT', () => { cur--; persist(); render(); });
         bind('nextT', () => { cur++; persist(); render(); });
-        bind('submitT', () => { const un = totalQ() - totalAnswered(); if (!un || confirm(un + ' question(s) unanswered. Submit anyway?')) submit(); });
+        bind('submitT', () => { const un = totalQ() - totalAnswered(); if (!un || tjConfirm(un + ' question(s) unanswered. Submit anyway?')) submit(); });
         bind('retakeT', () => tjRetake(KEY, location.href));   // retaking a submitted test needs the teacher PIN
         renderTabs();
     }
@@ -212,7 +214,10 @@ const tnum = s => s.t || (s.test ? 1 : s.test2 ? 2 : s.test3 ? 3 : 0);   // whic
         sets.forEach(s => { if (draft.answers && draft.answers[s.id]) state[s.id].answers = draft.answers[s.id]; });
         cur = Math.min(draft.cur || 0, sets.length - 1);
         secondsLeft = draft.secondsLeft; started = true; submitted = !!draft.submitted;
+        if (draft.order) order = draft.order;
     }
+    // Count leaving the page during the test; time away comes off the clock
+    if (!tjLocked(KEY)) tjWatch(KEY, { active: () => started && !submitted, getTime: () => secondsLeft, setTime: v => { secondsLeft = v; persist(); document.getElementById('score').textContent = fmt(Math.max(0, v)); } });
     if (tjLocked(KEY)) {
         document.getElementById('stage').innerHTML = '<div class="pane">' + tjLockedHtml(KEY) + '</div>';
         document.getElementById('tjUnlock').onclick = () => tjRetake(KEY, location.href);

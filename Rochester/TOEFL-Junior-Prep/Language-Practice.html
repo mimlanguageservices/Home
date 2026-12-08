@@ -87,6 +87,7 @@
     let openBlank = null;                    // {t, b}
     let secondsLeft = TEST_MINUTES * 60, timerId = null;
     const answers = {};                      // "T1:0" -> option index
+    let order = testNo ? {} : null;          // timed test: shuffled options per blank (saved with the draft)
 
     function key(t, b) { return texts[t].id + ':' + b; }
     function feedbackOn() { return mode === 'practice' || submitted; }
@@ -96,7 +97,7 @@
         return { c, n };
     }
     function answeredCount() { return Object.keys(answers).length; }
-    function persist() { if (KEY && started) tjDraft.save(KEY, { answers, cur, secondsLeft, submitted }); }
+    function persist() { if (KEY && started) tjDraft.save(KEY, { answers, cur, secondsLeft, submitted, order }); }
     function save(id, c, n) {
         try { const p = JSON.parse(localStorage.getItem('tj_progress')) || {}; if (!p[id] || c >= p[id].c) p[id] = { c, t: n }; localStorage.setItem('tj_progress', JSON.stringify(p)); } catch (e) {}
     }
@@ -134,7 +135,7 @@
         }
         if (submitted) {
             const t = totals();
-            html += `<div class="result"><div>Your score</div><strong>${t.c} / ${t.n}</strong>${mode === 'test' ? tjBadgeHtml(t.c, t.n) : ''}<div>Tap any blank to see the explanation.</div></div>`;
+            html += `<div class="result"><div>Your score</div><strong>${t.c} / ${t.n}</strong>${mode === 'test' ? tjBadgeHtml(t.c, t.n) + tjLeavesHtml(KEY) : ''}<div>Tap any blank to see the explanation.</div></div>`;
         }
         html += `<div class="modes"><button class="mode ${mode === 'practice' ? 'on' : ''}" data-m="practice"><b>Practice mode</b><span>Instant feedback on every blank</span></button><button class="mode ${mode === 'test' ? 'on' : ''}" data-m="test"><b>Timed test mode</b><span>All 7 texts, ${TEST_MINUTES} minutes, no feedback until you submit</span></button></div>`;
         html += `<h2>${tx.title}</h2><div class="kind">Text ${cur + 1} of ${texts.length} &middot; ${tx.kind}</div>`;
@@ -169,7 +170,7 @@
         const p = document.getElementById('prevT'), n = document.getElementById('nextT'), s = document.getElementById('submitT'), a = document.getElementById('again');
         if (p) p.onclick = () => { closeSheet(); cur--; persist(); render(); document.getElementById('stage').scrollTop = 0; };
         if (n) n.onclick = () => { closeSheet(); cur++; persist(); render(); document.getElementById('stage').scrollTop = 0; };
-        if (s) s.onclick = () => { const un = totals().n - answeredCount(); if (!un || confirm(un + ' question(s) unanswered. Submit anyway?')) submit(); };
+        if (s) s.onclick = () => { const un = totals().n - answeredCount(); if (!un || tjConfirm(un + ' question(s) unanswered. Submit anyway?')) submit(); };
         if (a) a.onclick = () => tjRetake(KEY, 'Language-Practice.html' + testQS);   // retaking a submitted test needs the teacher PIN
         const st = document.getElementById('startTest');
         if (st) st.onclick = startTest;
@@ -180,11 +181,12 @@
         const bl = texts[t].blanks[b], a = answers[key(t, b)];
         const locked = mode === 'practice' && a !== undefined;       // practice: one try per blank, then explanation
         let h = `<div class="sheet-head"><span>Blank ${b + 1}</span><button class="close" id="closeSheet">&#10005;</button></div><div class="opts">`;
-        bl.o.forEach((o, j) => {
+        tjOrder(order, key(t, b), bl.o).forEach((j, pos) => {
+            const o = bl.o[j];
             let cls = 'opt';
             if (feedbackOn() && a !== undefined) { if (j === bl.a) cls += ' right'; else if (j === a) cls += ' wrong'; }
             else if (a === j) cls += ' sel';
-            h += `<button class="${cls}" data-j="${j}" ${locked || submitted ? 'disabled' : ''}><span class="letter">${L[j]}</span><span>${o}</span></button>`;
+            h += `<button class="${cls}" data-j="${j}" ${locked || submitted ? 'disabled' : ''}><span class="letter">${L[pos]}</span><span>${o}</span></button>`;
         });
         h += '</div>';
         if (feedbackOn() && a !== undefined) h += `<div class="why">${a === bl.a ? 'Correct! ' : 'Not quite. '}${bl.why || ''}</div>`;
@@ -231,7 +233,10 @@
     if (draft) {
         Object.assign(answers, draft.answers); cur = Math.min(draft.cur || 0, texts.length - 1);
         secondsLeft = draft.secondsLeft; started = true; submitted = !!draft.submitted;
+        if (draft.order) order = draft.order;
     }
+    // Count leaving the page during the test; time away comes off the clock
+    if (!tjLocked(KEY)) tjWatch(KEY, { active: () => started && !submitted, getTime: () => secondsLeft, setTime: v => { secondsLeft = v; persist(); document.getElementById('right').textContent = fmt(Math.max(0, v)); } });
     if (tjLocked(KEY)) {
         document.getElementById('stage').innerHTML = '<div class="paper">' + tjLockedHtml(KEY) + '</div>';
         document.getElementById('bar').style.display = 'none';

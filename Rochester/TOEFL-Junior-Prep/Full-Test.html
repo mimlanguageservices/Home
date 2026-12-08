@@ -133,7 +133,7 @@
     document.title = '60 Minute Test ' + testNo + ' - TOEFL Junior';
 
     // S is everything that is saved: answers[s]["item:question"] = option index; used[i] = listening recording i was played
-    let S = { started: false, phase: 'intro', sec: 0, cur: [0, 0, 0], answers: [{}, {}, {}], used: {}, secondsLeft: SEC_SECONDS, timeUp: false, finished: false };
+    let S = { started: false, phase: 'intro', sec: 0, cur: [0, 0, 0], answers: [{}, {}, {}], used: {}, secondsLeft: SEC_SECONDS, timeUp: false, finished: false, order: {} };   // order: shuffled options per question
     let review = false, reviewSec = 0, timerId = null, openBlank = null, playing = false;
     const audio = new Audio();
     audio.preload = 'auto';
@@ -202,7 +202,7 @@
             if (playing) return;
             const un = qCount(S.sec) - answered(S.sec);
             const msg = (un ? un + ' question(s) in this section are unanswered. ' : '') + (S.sec < 2 ? 'You cannot come back to this section. Finish it and go on?' : 'Finish the test and see your score?');
-            if (confirm(msg)) endSection(false);
+            if (tjConfirm(msg)) endSection(false);
         });
     }
     function scrollTop() { document.getElementById('stage').scrollTop = 0; }
@@ -238,12 +238,13 @@
     }
     function optsHtml(s, i, k, q, fb, locked) {
         const a = ans(s, i, k);
-        return q.o.map((o, j) => {
+        return tjOrder(S.order, s + ':' + i + ':' + k, q.o).map((j, pos) => {
+            const o = q.o[j];
             let cls = 'opt';
             if (fb && a !== undefined) { if (j === q.a) cls += ' right'; else if (j === a) cls += ' wrong'; }
             else if (fb && j === q.a) cls += ' right';
             else if (a === j) cls += ' sel';
-            return `<button class="${cls}" data-i="${i}" data-k="${k}" data-j="${j}" ${locked ? 'disabled' : ''}><span class="letter">${LT[j]}</span><span>${o}</span></button>`;
+            return `<button class="${cls}" data-i="${i}" data-k="${k}" data-j="${j}" ${locked ? 'disabled' : ''}><span class="letter">${LT[pos]}</span><span>${o}</span></button>`;
         }).join('') + (fb ? `<div class="why">${a === q.a ? 'Correct! ' : a === undefined ? 'Not answered. ' : 'Not quite. '}${q.why || ''}</div>` : '');
     }
     function questionsHtml(s, i, list) {
@@ -282,6 +283,7 @@
         return `<div class="paper center"><div>Your total score</div>
             <div class="total${low ? ' low' : ''}"><span>${t.pts}</span> / ${MAX} points</div>
             ${low ? `<div class="warn">At Rochester you need a minimum of ${TARGET} points to move into high school.</div>` : `<div class="good">Well done! You reached the ${TARGET}-point target.</div>`}
+            ${tjLeavesHtml(KEY)}
             <div class="rows">${t.secs.map((x, s) => `<div class="row"><b>${SECS[s].long || SECS[s].name}</b><span class="c">${x.c} / ${x.t} correct</span>${tjPointsMini(x.c, x.t).replace(' pts', ' / 300')}</div>`).join('')}</div>
             ${secLow ? `<div class="tj-points-msg">Aim for more than ${SECTION_TARGET} points in each section.</div>` : ''}
             <div class="actions"><button class="btn" id="reviewBtn">Review answers</button><button class="btn ghost" id="retakeBtn">Retake test</button><a class="btn ghost" href="TOEFL-Junior-Prep.html">Back to menu</a></div></div>`;
@@ -327,11 +329,12 @@
         const i = curOf(1), bl = SECS[1].items[i].blanks[b], a = ans(1, i, b);
         openBlank = b;
         let h = `<div class="sheet-head"><span>Blank ${b + 1}</span><button class="close" id="closeSheet">&#10005;</button></div><div class="opts">`;
-        bl.o.forEach((o, j) => {
+        tjOrder(S.order, '1:' + i + ':' + b, bl.o).forEach((j, pos) => {
+            const o = bl.o[j];
             let cls = 'opt';
             if (review) { if (j === bl.a) cls += ' right'; else if (j === a) cls += ' wrong'; }
             else if (a === j) cls += ' sel';
-            h += `<button class="${cls}" data-j="${j}" ${review ? 'disabled' : ''}><span class="letter">${LT[j]}</span><span>${o}</span></button>`;
+            h += `<button class="${cls}" data-j="${j}" ${review ? 'disabled' : ''}><span class="letter">${LT[pos]}</span><span>${o}</span></button>`;
         });
         h += '</div>';
         if (review) h += `<div class="why">${a === bl.a ? 'Correct! ' : a === undefined ? 'Not answered. ' : 'Not quite. '}${bl.why || ''}</div>`;
@@ -379,6 +382,9 @@
         document.getElementById('tjUnlock').onclick = () => tjRetake(KEY, location.href);
     } else {
         if (draft) S = Object.assign(S, draft);
+        if (!S.order) S.order = {};
+        // Count leaving the page during a section; time away comes off that section's clock
+        tjWatch(KEY, { active: () => S.phase === 'section' && !S.finished, getTime: () => S.secondsLeft, setTime: v => { S.secondsLeft = v; persist(); renderTop(); } });
         if (S.phase === 'section') runTimer();
         render();
     }
