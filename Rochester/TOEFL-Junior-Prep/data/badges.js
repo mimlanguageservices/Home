@@ -30,12 +30,19 @@
   function tjPoints(correct, total) { return total ? Math.round((correct / total) * POINTS_MAX) : 0; }
   function tjPointsHtml(correct, total) {
     const pts = tjPoints(correct, total), low = pts < POINTS_TARGET;
-    return `<div class="tj-points${low ? ' low' : ''}"><span class="tj-points-num">${pts}</span> / ${POINTS_MAX} points</div>`
+    return `<div class="tj-points${low ? ' low' : ''}"><span class="tj-points-num">${pts}</span> / ${POINTS_MAX} points ${tjPctHtml(correct, total)}</div>`
       + (low ? `<div class="tj-points-msg">Aim for more than ${POINTS_TARGET} points in each section.</div>` : '');
   }
   function tjPointsMini(correct, total) {
     const pts = tjPoints(correct, total);
     return `<span class="tj-points-mini${pts < POINTS_TARGET ? ' low' : ''}">${pts} pts</span>`;
+  }
+
+  // Coloured percentage pill: 0-78 red, 79-85 orange, 86-92 green, 93-100 purple with gold
+  function tjPctHtml(correct, total) {
+    const pct = total ? Math.round((correct / total) * 100) : 0;
+    const cls = pct >= 93 ? 'top' : pct >= 86 ? 'good' : pct >= 79 ? 'mid' : 'low';
+    return `<span class="tj-pct tj-pct-${cls}">${pct}%</span>`;
   }
 
   // Large badge for a result screen (with the points out of 300 above it)
@@ -65,9 +72,14 @@
     .tj-points-msg { margin: 4px auto 0; padding: 8px 14px; max-width: 480px; border-radius: 12px; background: #fff5f5; color: #c53030; font-weight: 600; font-size: 0.95rem; }
     .tj-points-mini { font-size: 0.85rem; font-weight: 700; color: #38a169; white-space: nowrap; }
     .tj-points-mini.low { color: #e53e3e; }
+    .tj-pct { display: inline-block; margin-left: 6px; padding: 2px 9px; border-radius: 10px; font-size: 0.85rem; font-weight: 700; white-space: nowrap; vertical-align: middle; }
+    .tj-pct-low { background: #fff5f5; color: #e53e3e; }
+    .tj-pct-mid { background: #fffaf0; color: #dd6b20; }
+    .tj-pct-good { background: #f0fff4; color: #2f855a; }
+    .tj-pct-top { background: #6b46c1; color: #f6c744; box-shadow: 0 0 0 2px #f6c744; }
     @media (max-width: 480px) { .tj-badge { flex-direction: column; text-align: center; } }`;
   document.head.appendChild(css);
 
   window.tjBadge = tjBadge; window.tjBadgeHtml = tjBadgeHtml; window.tjBadgeMini = tjBadgeMini;
-  window.tjPoints = tjPoints; window.tjPointsMini = tjPointsMini;
+  window.tjPoints = tjPoints; window.tjPointsMini = tjPointsMini; window.tjPctHtml = tjPctHtml;
 })();

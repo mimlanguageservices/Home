@@ -284,7 +284,7 @@
             <div class="total${low ? ' low' : ''}"><span>${t.pts}</span> / ${MAX} points</div>
             ${low ? `<div class="warn">At Rochester you need a minimum of ${TARGET} points to move into high school.</div>` : `<div class="good">Well done! You reached the ${TARGET}-point target.</div>`}
             ${tjLeavesHtml(KEY)}
-            <div class="rows">${t.secs.map((x, s) => `<div class="row"><b>${SECS[s].long || SECS[s].name}</b><span class="c">${x.c} / ${x.t} correct</span>${tjPointsMini(x.c, x.t).replace(' pts', ' / 300')}</div>`).join('')}</div>
+            <div class="rows">${t.secs.map((x, s) => `<div class="row"><b>${SECS[s].long || SECS[s].name}</b><span class="c">${x.c} / ${x.t} correct</span>${tjPointsMini(x.c, x.t).replace(' pts', ' / 300')}${tjPctHtml(x.c, x.t)}</div>`).join('')}</div>
             ${secLow ? `<div class="tj-points-msg">Aim for more than ${SECTION_TARGET} points in each section.</div>` : ''}
             <div class="actions"><button class="btn" id="reviewBtn">Review answers</button><button class="btn ghost" id="retakeBtn">Retake test</button><a class="btn ghost" href="TOEFL-Junior-Prep.html">Back to menu</a></div></div>`;
     }
