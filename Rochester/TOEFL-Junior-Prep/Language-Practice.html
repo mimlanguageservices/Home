@@ -52,6 +52,15 @@
         .mode span { color: #718096; font-size: 0.9rem; }
         .result { text-align: center; padding: 18px; border-radius: 16px; background: #f5f7ff; margin-bottom: 16px; }
         .result strong { display: block; font-size: 2.4rem; color: #4c51bf; }
+        /* study recommendations (blanks tagged with a Learn Skills lesson in data/language-skills.js) */
+        .study { margin: 0 auto 16px; text-align: left; padding: 16px 18px; border-radius: 16px; background: #f5f7ff; }
+        .study h3 { margin-bottom: 4px; color: #4c51bf; }
+        .study p { color: #4a5568; font-size: 0.95rem; margin-bottom: 10px; }
+        .study a { display: flex; justify-content: space-between; align-items: center; gap: 12px; min-height: 52px; padding: 10px 14px; margin-top: 8px; border-radius: 12px; background: #fff; color: #2d3748; text-decoration: none; box-shadow: 0 2px 8px rgba(102,126,234,0.15); touch-action: manipulation; }
+        .study a b { flex: 1; }
+        .study a span { color: #c53030; font-size: 0.9rem; white-space: nowrap; }
+        .study a i { font-style: normal; color: #4c51bf; font-weight: 700; }
+        .study-link { display: inline-block; margin-top: 8px; color: #4c51bf; font-weight: 700; text-decoration: none; }
         @media (max-width: 600px) { .opts { grid-template-columns: 1fr; } .paper { padding: 18px; } .topbar h1 { font-size: 1rem; } }
     </style>
 </head>
@@ -71,6 +80,7 @@
 <script src="data/badges.js"></script>
 <script src="data/language-texts.js"></script>
 <script src="data/load-book.js"></script>
+<script src="data/language-skills.js"></script>
 <script src="data/test-guard.js"></script>
 <script>
     const params = new URLSearchParams(location.search);
@@ -97,6 +107,29 @@
         return { c, n };
     }
     function answeredCount() { return Object.keys(answers).length; }
+
+    // Study recommendations: each blank's `skill` (data/language-skills.js) is a Learn Skills lesson title.
+    // A timed test lists the lessons for its wrong or unanswered blanks; the lesson's Back button returns here.
+    const lessonId = t => t.toLowerCase().replace(/[^a-z]+/g, '-').replace(/^-|-$/g, '');   // same slug as the Learn Skills page
+    const lessonHref = t => 'Lesson.html?l=' + lessonId(t) + '&from=' + encodeURIComponent('Language-Practice.html' + (testNo ? '?test=' + testNo : '?text=' + texts[cur].id));
+    function skillCounts() {   // { skill: [wrong, total] }, also saved for the Learn Skills priorities (tjRecordSkills)
+        const by = {};
+        texts.forEach((tx, t) => tx.blanks.forEach((bl, b) => {
+            if (!bl.skill) return;
+            const x = by[bl.skill] || (by[bl.skill] = [0, 0]);
+            x[1]++;
+            if (answers[key(t, b)] !== bl.a) x[0]++;
+        }));
+        return by;
+    }
+    function studyHtml() {
+        const all = Object.entries(skillCounts()).map(([skill, [wrong, total]]) => ({ skill, wrong, total }));
+        if (!all.length) return '';
+        const list = all.filter(x => x.wrong).sort((a, b) => b.wrong - a.wrong || b.wrong / b.total - a.wrong / a.total);
+        if (!list.length) return '<div class="study"><h3>What to study next</h3><p>You got every question right. Great work!</p></div>';
+        return `<div class="study"><h3>What to study next</h3><p>Based on your mistakes in this test. Start at the top.</p>
+            ${list.map(x => `<a href="${lessonHref(x.skill)}"><b>${x.skill}</b><span>${x.wrong} of ${x.total} wrong</span><i>Study &#8594;</i></a>`).join('')}</div>`;
+    }
     function persist() { if (KEY && started) tjDraft.save(KEY, { answers, cur, secondsLeft, submitted, order }); }
     function save(id, c, n) {
         try { const p = JSON.parse(localStorage.getItem('tj_progress')) || {}; if (!p[id] || c >= p[id].c) p[id] = { c, t: n }; localStorage.setItem('tj_progress', JSON.stringify(p)); } catch (e) {}
@@ -136,6 +169,7 @@
         if (submitted) {
             const t = totals();
             html += `<div class="result"><div>Your score</div><strong>${t.c} / ${t.n}</strong>${mode === 'test' ? tjBadgeHtml(t.c, t.n) + tjLeavesHtml(KEY) : ''}<div>Tap any blank to see the explanation.</div></div>`;
+            if (cur === 0) html += studyHtml();   // shown above the first text after submitting
         }
         html += `<div class="modes"><button class="mode ${mode === 'practice' ? 'on' : ''}" data-m="practice"><b>Practice mode</b><span>Instant feedback on every blank</span></button><button class="mode ${mode === 'test' ? 'on' : ''}" data-m="test"><b>Timed test mode</b><span>All 7 texts, ${TEST_MINUTES} minutes, no feedback until you submit</span></button></div>`;
         html += `<h2>${tx.title}</h2><div class="kind">Text ${cur + 1} of ${texts.length} &middot; ${tx.kind}</div>`;
@@ -189,7 +223,7 @@
             h += `<button class="${cls}" data-j="${j}" ${locked || submitted ? 'disabled' : ''}><span class="letter">${L[pos]}</span><span>${o}</span></button>`;
         });
         h += '</div>';
-        if (feedbackOn() && a !== undefined) h += `<div class="why">${a === bl.a ? 'Correct! ' : 'Not quite. '}${bl.why || ''}</div>`;
+        if (feedbackOn() && a !== undefined) h += `<div class="why">${a === bl.a ? 'Correct! ' : 'Not quite. '}${bl.why || ''}${a !== bl.a && bl.skill ? `<br><a class="study-link" href="${lessonHref(bl.skill)}">Study: ${bl.skill} &#8594;</a>` : ''}</div>`;
         document.getElementById('sheetInner').innerHTML = h;
         document.getElementById('sheet').classList.add('open');
         document.getElementById('closeSheet').onclick = closeSheet;
@@ -223,7 +257,7 @@
     function submit() {
         if (submitted) return;
         submitted = true; clearInterval(timerId); closeSheet();
-        const t = totals(); tjRecordScore(KEY, t.c, t.n); saveTextScores();
+        const t = totals(); tjRecordScore(KEY, t.c, t.n); tjRecordSkills(KEY, skillCounts()); saveTextScores();
         document.getElementById('right').classList.remove('low');
         cur = 0; persist(); render(); document.getElementById('stage').scrollTop = 0;
     }

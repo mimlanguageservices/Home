@@ -84,6 +84,15 @@
         .row b { flex: 1; }
         .row .c { color: #718096; font-size: 0.95rem; }
         .center { text-align: center; }
+        /* study recommendations (language blanks tagged with a Learn Skills lesson) */
+        .study { margin: 22px auto 0; max-width: 560px; text-align: left; padding: 16px 18px; border-radius: 16px; background: #f5f7ff; }
+        .study h3 { margin-bottom: 4px; color: #4c51bf; }
+        .study p { color: #4a5568; font-size: 0.95rem; margin-bottom: 10px; }
+        .study a { display: flex; justify-content: space-between; align-items: center; gap: 12px; min-height: 52px; padding: 10px 14px; margin-top: 8px; border-radius: 12px; background: #fff; color: #2d3748; text-decoration: none; box-shadow: 0 2px 8px rgba(102,126,234,0.15); touch-action: manipulation; }
+        .study a b { flex: 1; }
+        .study a span { color: #c53030; font-size: 0.9rem; white-space: nowrap; }
+        .study a i { font-style: normal; color: #4c51bf; font-weight: 700; }
+        .study-link { display: inline-block; margin-top: 8px; color: #4c51bf; font-weight: 700; text-decoration: none; }
         .actions { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; margin-top: 18px; }
         .bar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 20; display: flex; justify-content: center; gap: 12px; padding: 12px 16px calc(12px + env(safe-area-inset-bottom)); background: rgba(255,255,255,0.96); box-shadow: 0 -4px 20px rgba(0,0,0,0.1); }
         .btn { min-height: 52px; padding: 0 24px; border: 0; border-radius: 14px; font-family: inherit; font-size: 1rem; font-weight: 600; touch-action: manipulation; cursor: pointer; background: linear-gradient(135deg, #667eea, #764ba2); color: #fff; text-decoration: none; display: inline-flex; align-items: center; }
@@ -151,6 +160,32 @@
         return { secs, c: secs.reduce((n, x) => n + x.c, 0), t: secs.reduce((n, x) => n + x.t, 0), pts: secs.reduce((n, x) => n + x.pts, 0) };
     }
     function persist() { if (S.started) tjDraft.save(KEY, S); }
+
+    // Study recommendations: language blanks can carry `skill`, the title of a Learn Skills lesson.
+    // Wrong or unanswered blanks are counted per skill and linked to that lesson; its Back button returns here.
+    const lessonId = t => t.toLowerCase().replace(/[^a-z]+/g, '-').replace(/^-|-$/g, '');   // same slug as the Learn Skills page
+    const lessonHref = t => 'Lesson.html?l=' + lessonId(t) + '&from=' + encodeURIComponent('Full-Test.html?test=' + testNo);
+    function skillCounts() {   // { skill: [wrong, total] }, also saved for the Learn Skills priorities (tjRecordSkills)
+        const by = {};
+        SECS[1].items.forEach((tx, i) => tx.blanks.forEach((b, k) => {
+            if (!b.skill) return;
+            const x = by[b.skill] || (by[b.skill] = [0, 0]);
+            x[1]++;
+            if (ans(1, i, k) !== b.a) x[0]++;
+        }));
+        return by;
+    }
+    function studyList() {
+        return Object.entries(skillCounts()).map(([skill, [wrong, total]]) => ({ skill, wrong, total }))
+            .filter(x => x.wrong).sort((a, b) => b.wrong - a.wrong || b.wrong / b.total - a.wrong / a.total);
+    }
+    function studyHtml() {
+        if (!SECS[1].items.some(tx => tx.blanks.some(b => b.skill))) return '';
+        const list = studyList();
+        if (!list.length) return '<div class="study"><h3>What to study next</h3><p>You got every Language question right. Great work!</p></div>';
+        return `<div class="study"><h3>What to study next</h3><p>Based on your mistakes in the Language section. Start at the top.</p>
+            ${list.map(x => `<a href="${lessonHref(x.skill)}"><b>${x.skill}</b><span>${x.wrong} of ${x.total} wrong</span><i>Study &#8594;</i></a>`).join('')}</div>`;
+    }
 
     // ---------- top, steps, tabs, bar ----------
     function renderTop() {
@@ -286,6 +321,7 @@
             ${tjLeavesHtml(KEY)}
             <div class="rows">${t.secs.map((x, s) => `<div class="row"><b>${SECS[s].long || SECS[s].name}</b><span class="c">${x.c} / ${x.t} correct</span>${tjPointsMini(x.c, x.t).replace(' pts', ' / 300')}${tjPctHtml(x.c, x.t)}</div>`).join('')}</div>
             ${secLow ? `<div class="tj-points-msg">Aim for more than ${SECTION_TARGET} points in each section.</div>` : ''}
+            ${studyHtml()}
             <div class="actions"><button class="btn" id="reviewBtn">Review answers</button><button class="btn ghost" id="retakeBtn">Retake test</button><a class="btn ghost" href="TOEFL-Junior-Prep.html">Back to menu</a></div></div>`;
     }
     function bindStage() {
@@ -337,7 +373,7 @@
             h += `<button class="${cls}" data-j="${j}" ${review ? 'disabled' : ''}><span class="letter">${LT[pos]}</span><span>${o}</span></button>`;
         });
         h += '</div>';
-        if (review) h += `<div class="why">${a === bl.a ? 'Correct! ' : a === undefined ? 'Not answered. ' : 'Not quite. '}${bl.why || ''}</div>`;
+        if (review) h += `<div class="why">${a === bl.a ? 'Correct! ' : a === undefined ? 'Not answered. ' : 'Not quite. '}${bl.why || ''}${a !== bl.a && bl.skill ? `<br><a class="study-link" href="${lessonHref(bl.skill)}">Study: ${bl.skill} &#8594;</a>` : ''}</div>`;
         document.getElementById('sheetInner').innerHTML = h;
         document.getElementById('sheet').classList.add('open');
         document.getElementById('closeSheet').onclick = () => { closeSheet(); renderKeepScroll(); };
@@ -371,6 +407,7 @@
         const t = totals();
         S.phase = 'results'; S.finished = true; persist();
         tjRecordScore(KEY, t.c, t.t, { pts: t.pts, max: MAX, sec: t.secs });
+        tjRecordSkills(KEY, skillCounts());
     }
 
     // ---------- start: lock, saved draft, or a new test ----------

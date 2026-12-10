@@ -188,5 +188,23 @@
     .tj-leaves { display: inline-block; margin: 10px auto 4px; padding: 8px 14px; border-radius: 12px; background: #fff5f5; color: #c53030; font-weight: 700; font-size: 0.95rem; }`;
   document.head.appendChild(css);
 
+  // Study priorities: each finished timed test stores its mistakes per Learn Skills lesson as
+  // tj_skills[score key] = { at, s: { "Verb tenses": [wrong, total], ... } } (the latest attempt replaces the last one).
+  // Priority = most mistakes across all tests, then highest error rate. A skill drops out once its lesson
+  // is completed after the last test where it was wrong (lessons save `at` in tj_progress["learn:<slug>"]).
+  const SKEY = 'tj_skills';
+  function tjRecordSkills(key, counts) { if (!key || !Object.keys(counts).length) return; const s = read(SKEY); s[key] = { at: Date.now(), s: counts }; write(SKEY, s); }
+  function tjHasSkills(key) { const s = read(SKEY); return key ? !!s[key] : Object.keys(s).length > 0; }
+  function tjSkillPriorities() {
+    const by = {}, p = read(PKEY), slug = t => t.toLowerCase().replace(/[^a-z]+/g, '-').replace(/^-|-$/g, '');
+    Object.values(read(SKEY)).forEach(r => Object.keys(r.s).forEach(k => {
+      const [w, t] = r.s[k], x = by[k] || (by[k] = { skill: k, wrong: 0, total: 0, last: 0 });
+      x.wrong += w; x.total += t; if (w) x.last = Math.max(x.last, r.at);
+    }));
+    return Object.values(by).filter(x => x.wrong && !(((p['learn:' + slug(x.skill)] || {}).at || 0) > x.last))
+      .sort((a, b) => b.wrong - a.wrong || b.wrong / b.total - a.wrong / a.total);
+  }
+
+  Object.assign(window, { tjRecordSkills, tjHasSkills, tjSkillPriorities });
   Object.assign(window, { tjDraft, tjScore, tjScorePts, tjRecordScore, tjHistoryHtml, tjUnlock, tjLocked, tjAskPin, tjRetake, tjLockedHtml, tjWatch, tjConfirm, tjLeavesHtml, tjLeavesText, tjOrder });
 })();

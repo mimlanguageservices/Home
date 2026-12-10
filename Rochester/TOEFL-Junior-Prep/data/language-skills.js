@@ -1,0 +1,122 @@
+// Study recommendations for the Language Form & Meaning tests (Language-Practice.html).
+// Each blank is tagged with the Learn Skills lesson it tests, one code per blank, in order ({1}, {2}, ...).
+// Wrong answers then link to that lesson. Codes stand for these lesson titles (data/lessons.js):
+(function () {
+  const CODES = {
+  VT: "Verb tenses",
+  SV: "Subject–verb agreement",
+  IG: "Infinitives and gerunds",
+  PV: "Active and passive voice",
+  RC: "Relative clauses",
+  CD: "Conditional sentences",
+  MO: "Modal verbs",
+  NC: "Noun clauses",
+  WO: "Word order",
+  PS: "Parts of speech",
+  WF: "Word forms",
+  PR: "Pronouns and possessives",
+  AA: "Adjectives and adverbs",
+  AD: "Articles and determiners",
+  PP: "Prepositions",
+  CJ: "Conjunctions",
+  CS: "Comparatives and superlatives",
+  LE: "Linking expressions",
+  TE: "Too, enough, so and such",
+  SY: "Synonyms and antonyms",
+  CL: "Collocations",
+  PH: "Phrasal verbs",
+  WM: "Word families",
+  CC: "Context clues"
+  };
+  // Test 1 = T1-T7 (data/language-texts.js); Test N (2-11) = LNa-LNg (data/btNN-language.js, book test N-1)
+  const TAGS = {
+  T1: "PP MO RC LE IG CJ",
+  T2: "PP MO CD RC PP IG",
+  T3: "IG SV PP RC PH PP",
+  T4: "AA PP VT CJ VT CJ",
+  T5: "NC CJ MO LE PV SV",
+  T6: "SY IG LE CJ AA VT",
+  T7: "PV PV CJ LE PP IG",
+
+  L2a: "CJ CJ IG CC IG",
+  L2b: "PP NC PV CJ",
+  L2c: "PV AA RC PP",
+  L2d: "RC TE CC CJ",
+  L2e: "CJ LE PV NC LE IG CC PV",
+  L2f: "IG PP CL VT NC LE LE CS",
+  L2g: "CL LE IG RC CL PV LE IG LE",
+
+  L3a: "CD NC CC NC",
+  L3b: "VT RC LE RC",
+  L3c: "IG CC AD CD",
+  L3d: "CC PV VT NC",
+  L3e: "IG CL AA IG AD PP CD VT",
+  L3f: "PR PV PP IG PV IG RC PV",
+  L3g: "RC IG CJ CL CC CS VT NC IG AD",
+
+  L4a: "IG CL RC PV PP",
+  L4b: "IG WO NC PP",
+  L4c: "CC PV RC NC",
+  L4d: "IG MO CC AA",
+  L4e: "CL CJ CC PP RC CD PV SY",
+  L4f: "WF IG NC RC VT PV AA VT",
+  L4g: "CC CJ RC CC PV CD LE MO RC",
+
+  L5a: "VT SV IG PV PP",
+  L5b: "PV CC CL CJ",
+  L5c: "CC PP CJ CC",
+  L5d: "NC CC PH IG",
+  L5e: "WO CJ PP RC PV CS RC PV",
+  L5f: "CJ RC IG NC PP VT CJ NC",
+  L5g: "CL CC CJ RC PP IG LE IG CC",
+
+  L6a: "VT IG RC IG CC",
+  L6b: "PV PV CJ CJ",
+  L6c: "PP PV VT PV",
+  L6d: "VT CC NC WO",
+  L6e: "AA WO IG LE CC IG NC IG",
+  L6f: "PP PP WF LE CC LE PV LE",
+  L6g: "VT VT RC SV AA TE RC PH CJ",
+
+  L7a: "VT PV IG RC CC",
+  L7b: "PP CJ PH CL",
+  L7c: "PV IG PV CC",
+  L7d: "CS VT LE CL",
+  L7e: "CC CL CL CL LE LE CJ CC",
+  L7f: "RC CS IG WO CC PP CJ CJ",
+  L7g: "PP WO AA LE CS PP AA CJ CS",
+
+  L8a: "VT CS RC CC CC",
+  L8b: "NC VT SV PV",
+  L8c: "IG CC CD CC",
+  L8d: "RC VT PV WO",
+  L8e: "CC PR CC WF CC IG PV AA",
+  L8f: "VT CC CS CJ AD RC CC IG",
+  L8g: "RC IG CS NC NC WF CD WO MO",
+
+  L9a: "CJ LE AA VT NC",
+  L9b: "RC RC CC RC",
+  L9c: "PV NC PP IG",
+  L9d: "CJ IG CJ NC",
+  L9e: "PP CS IG RC PV CJ PP VT",
+  L9f: "PV IG CJ RC LE CC TE NC",
+  L9g: "NC IG RC CC CJ CC CJ NC PV",
+
+  L10a: "IG NC CJ RC PP",
+  L10b: "PP PV PV IG",
+  L10c: "CL RC NC CC",
+  L10d: "PH LE MO WO",
+  L10e: "CC PV CJ CJ RC IG IG PV",
+  L10f: "CC RC CS CJ CJ PV CC LE",
+  L10g: "WO IG RC PV CC NC CJ CC PH",
+
+  L11a: "CC MO NC AA IG",
+  L11b: "PV PR VT CC",
+  L11c: "VT CC PV PP",
+  L11d: "MO NC CJ PH",
+  L11e: "SY AD CC IG CC SV RC CC",
+  L11f: "CS VT CL RC CS CC IG TE",
+  L11g: "PP IG IG RC CD PP NC AA WF"
+  };
+  (window.LANGUAGE_TEXTS || []).forEach(t => (TAGS[t.id] || '').split(' ').forEach((c, i) => { if (CODES[c] && t.blanks[i]) t.blanks[i].skill = CODES[c]; }));
+})();

@@ -118,6 +118,9 @@
     const params = new URLSearchParams(location.search);
     const id = params.get('l') || '';
     const LS = (window.LESSONS || {})[id];
+    // Opened from a test's study recommendations: Back returns to that test (only a page in this folder is accepted)
+    const from = params.get('from') || '';
+    if (/^[A-Za-z-]+\.html(\?[\w=&]*)?$/.test(from)) { const b = document.querySelector('.back'); b.href = from; b.innerHTML = /test=/.test(from) ? '&#8592; Back to test' : '&#8592; Back to practice'; }
     const LT = 'ABCD';
     const PKEY = 'tj_progress';
     // guided[i] = { tries, done }; toefl[i] = chosen option; challenge = chosen options + whether checked
@@ -128,7 +131,7 @@
     const head = (n, key, sub) => `<h2><span class="num">${n}</span>${SECTIONS[n - 1][1]}</h2>${sub ? `<p class="sub">${sub}</p>` : ''}`;
 
     function save(c, t) {
-        try { const p = JSON.parse(localStorage.getItem(PKEY)) || {}; const k = 'learn:' + id; if (!p[k] || c >= p[k].c) p[k] = { c, t }; localStorage.setItem(PKEY, JSON.stringify(p)); } catch (e) {}
+        try { const p = JSON.parse(localStorage.getItem(PKEY)) || {}; const k = 'learn:' + id; if (!p[k] || c >= p[k].c) p[k] = { c, t }; p[k].at = Date.now(); localStorage.setItem(PKEY, JSON.stringify(p)); } catch (e) {}
     }
     const total = () => LS.guided.items.length + LS.toefl.length + LS.challenge.blanks.length;
     function score() {

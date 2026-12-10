@@ -84,6 +84,18 @@
         a.learn-card.ready.done { background: #38a169; border-color: #2f855a; }
         a.learn-card.ready.done b, a.learn-card.ready.done span { color: #fff; }
         @media (hover: hover) { a.learn-card.ready.done:hover { background: #2f855a; } }
+        /* study priorities from test mistakes (tjSkillPriorities): lightbulb cards and the list above the groups */
+        a.learn-card.ready.pri { border: 3px solid #f6ad55; background: #fffbea; box-shadow: 0 0 0 4px rgba(246,173,85,0.25), 0 4px 15px rgba(0,0,0,0.05); }
+        a.learn-card.ready.pri span { color: #b7791f; }
+        a.learn-card.ready.done.pri { border-color: #f6e05e; background: #38a169; }
+        a.learn-card.ready.done.pri span { color: #fefcbf; }
+        .learn-card .bulb { font-size: 1.15rem; margin-right: 4px; }
+        .learn-pri { width: 100%; max-width: 760px; margin: 0 auto 26px; padding: 16px 18px; border-radius: 16px; background: #fffbea; border: 2px solid #f6e05e; }
+        .learn-pri h3 { font-size: 1.05rem; color: #975a16; margin-bottom: 4px; }
+        .learn-pri p { color: #744210; font-size: 0.92rem; line-height: 1.5; }
+        .learn-pri ol { margin: 10px 0 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: 8px; }
+        .learn-pri a { display: inline-flex; align-items: center; min-height: 44px; padding: 6px 14px; border-radius: 12px; background: #fff; color: #744210; font-weight: 600; text-decoration: none; box-shadow: 0 2px 8px rgba(183,121,31,0.15); touch-action: manipulation; }
+        .learn-pri a i { font-style: normal; margin-right: 6px; color: #b7791f; }
         .test-link-list { display: flex; flex-direction: column; gap: 14px; padding: 0; width: 100%; max-width: 600px; margin: 0 auto; align-self: center; }
         .test-link-card { min-height: 72px; touch-action: manipulation; display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 20px 24px; background: #fff; border: 1px solid #e2e8f0; border-radius: 14px; text-decoration: none; color: #2d3748; box-shadow: 0 4px 15px rgba(0,0,0,0.05); transition: all 0.25s ease; }
         .test-link-card:hover { transform: translateY(-3px); box-shadow: 0 10px 30px rgba(102, 126, 234, 0.2); border-color: #a5b4fc; }
@@ -248,6 +260,7 @@
     <script src="data/language-data.js"></script>
     <script src="data/language-texts.js"></script>
     <script src="data/load-book.js"></script>
+    <script src="data/language-skills.js"></script>
     <script src="audio/listening-data.js"></script>
     <script src="data/full-tests.js"></script>
     <script src="data/lessons.js"></script>
@@ -294,10 +307,44 @@
             if (!(window.LESSONS || {})[id]) return `<div class="learn-card"><b>${t}</b><span>Lesson coming soon</span></div>`;
             const p = progress()['learn:' + id];
             // A finished lesson (any score) turns solid green, so students can see which lessons are left; 100% also gets a star
-            return `<a class="learn-card ready${p ? ' done' : ''}" href="Lesson.html?l=${id}"><b>${t}</b><span>${p ? '&#10003; Completed · ' + p.c + '/' + p.t + (p.c === p.t ? ' &#9733;' : '') : 'Start lesson &#8594;'}</span></a>`;
+            const status = p ? '&#10003; Completed · ' + p.c + '/' + p.t + (p.c === p.t ? ' &#9733;' : '') : 'Start lesson &#8594;';
+            // A study priority (one of the top skills missed in tests) gets a lightbulb and its rank
+            const pr = learnPri.findIndex(x => x.skill === t);
+            if (pr >= 0) {
+                const x = learnPri[pr], m = x.wrong + (x.wrong === 1 ? ' mistake' : ' mistakes');
+                return `<a class="learn-card ready pri${p ? ' done' : ''}" href="Lesson.html?l=${id}"><b><span class="bulb">&#128161;</span>${t}</b><span>Priority ${pr + 1} · ${m} in tests${p ? ' · study again' : ''}</span></a>`;
+            }
+            return `<a class="learn-card ready${p ? ' done' : ''}" href="Lesson.html?l=${id}"><b>${t}</b><span>${status}</span></a>`;
         }
+        // Tests finished before priorities existed: rebuild their skill mistakes from the saved answers (once)
+        function backfillSkills() {
+            let drafts = {};
+            try { drafts = JSON.parse(localStorage.getItem('tj_draft')) || {}; } catch (e) {}
+            Object.keys(drafts).forEach(k => {
+                const d = drafts[k], counts = {}, add = (bl, a) => { if (!bl.skill) return; const x = counts[bl.skill] || (counts[bl.skill] = [0, 0]); x[1]++; if (a !== bl.a) x[0]++; };
+                if (tjHasSkills(k)) return;
+                let m = k.match(/^language:test(\d*)$/);
+                if (m && d.submitted) {
+                    const n = +m[1] || 1;
+                    (window.LANGUAGE_TEXTS || []).filter(t => n >= 2 ? t.test === n : !t.test).forEach(t => t.blanks.forEach((bl, b) => add(bl, (d.answers || {})[t.id + ':' + b])));
+                }
+                m = k.match(/^full:test(\d+)$/);
+                const ft = m && (window.FULL_TESTS || []).find(t => t.id === +m[1]);
+                if (ft && d.finished) ft.language.forEach((t, i) => t.blanks.forEach((bl, b) => add(bl, ((d.answers || [])[1] || {})[i + ':' + b])));
+                tjRecordSkills(k, counts);
+            });
+        }
+        let learnPri = [];
         function renderLearn() {
-            document.getElementById('learnContent').innerHTML = LEARN_TOPICS.map(([group, topics]) =>
+            backfillSkills();
+            learnPri = tjSkillPriorities().slice(0, 5);
+            const bulb = '&#128161;';
+            let head;
+            if (learnPri.length) head = `<div class="learn-pri"><h3>${bulb} Study these first</h3><p>Based on your mistakes in the timed Language tests and 60 Minute Tests. Priority 1 is the skill that cost you the most points. A lightbulb goes off when you complete that lesson.</p>
+                <ol>${learnPri.map((x, i) => `<li><a href="Lesson.html?l=${lessonId(x.skill)}"><i>${i + 1}.</i>${x.skill}</a></li>`).join('')}</ol></div>`;
+            else if (tjHasSkills()) head = `<div class="learn-pri"><h3>${bulb} No priorities right now</h3><p>You have studied every skill you missed in your tests. Take another timed test to find your next priorities.</p></div>`;
+            else head = `<div class="learn-pri"><h3>${bulb} Find your priorities</h3><p>Finish a timed Language test or a 60 Minute Test, and a lightbulb will mark the lessons you need most.</p></div>`;
+            document.getElementById('learnContent').innerHTML = head + LEARN_TOPICS.map(([group, topics]) =>
                 `<div class="learn-group"><h3>${group}</h3><div class="learn-grid">${topics.map(learnCard).join('')}</div></div>`).join('');
         }
 
