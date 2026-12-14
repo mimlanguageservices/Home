@@ -219,12 +219,7 @@
       color: #fff;
     }
 
-    /* ── Games pop-out menu ── */
-    .sidebar-toggle { display: flex; justify-content: space-between; align-items: center; }
-    .sidebar-toggle .caret { font-size: 0.75rem; transition: transform 0.15s ease; }
-    .sidebar-toggle[aria-expanded="true"] .caret { transform: rotate(90deg); }
-    .sidebar-sub { margin: 0 0 0.4rem 0.7rem; padding-left: 0.5rem; border-left: 2px solid #e2e8f0; }
-    .sidebar-sub .sidebar-link { font-weight: 500; font-size: 0.88rem; padding: 0.5rem 0.7rem; }
+    /* ── Games (card page + embedded game) ── */
     .game-wrap { max-width: 1400px; }
 
     /* ── Breadcrumb ── */
@@ -766,8 +761,7 @@
       <button class="sidebar-link" id="nav-group-splitter">Group Splitter</button>
       <button class="sidebar-link" id="nav-seating">Seating Arrangement</button>
       <button class="sidebar-link" id="nav-kanban">Kanban</button>
-      <button class="sidebar-link sidebar-toggle" id="nav-games" aria-expanded="false" aria-controls="games-menu">Games <span class="caret" aria-hidden="true">▸</span></button>
-      <div class="sidebar-sub" id="games-menu" hidden></div>
+      <button class="sidebar-link" id="nav-games">Games</button>
     </div>
   </nav>
 
@@ -987,8 +981,7 @@
       document.getElementById('nav-group-splitter').classList.toggle('active', view === 'group-splitter');
       document.getElementById('nav-seating').classList.toggle('active', view === 'seating');
       document.getElementById('nav-kanban').classList.toggle('active', view === 'kanban');
-      document.querySelectorAll('#games-menu [data-game]').forEach(b =>
-        b.classList.toggle('active', view === 'game' && b.dataset.game === currentGame));
+      document.getElementById('nav-games').classList.toggle('active', view === 'games' || view === 'game');
     }
 
     function hideAllPanels() {
@@ -1539,17 +1532,51 @@
       document.getElementById('seating').style.display = '';
     }
 
-    // ── Games (sidebar pop-out). To add a game, add one line here. ──
+    // ── Games: a card page like Browse Curriculum. To add a game, add one line here. ──
+    // icon = the big symbol on the card; c1/c2 = the card's gradient colours
     const GAMES = [
-      { id: 'christmas-hot-seat', title: 'Christmas Hot Seat', subtitle: 'Describe the word without saying it: one player in the hot seat, 60 seconds per team', src: '../Rochester/Games/Christmas-Hot-Seat.html' }
+      { id: 'christmas-hot-seat', title: 'Christmas Hot Seat', icon: '🎄', c1: '#e8414f', c2: '#9a0f24',
+        subtitle: 'Describe the word without saying it: one player in the hot seat, 60 seconds per team', src: '../Rochester/Games/Christmas-Hot-Seat.html' }
     ];
-    var currentGame = null;   // var, not let: setActiveNav may run before this line during page load
+
+    function goToGames() {
+      view = 'games';
+      setActiveNav();
+      document.body.classList.remove('tv-mode');
+      document.getElementById('page-title').textContent = 'Games';
+      document.getElementById('subtitle').textContent = 'Pick a game to play with the class';
+      setCornerVideo(null);
+
+      hideAllPanels();
+      const grid = document.getElementById('grid');
+      grid.innerHTML = '';
+      const wrap = document.createElement('div');
+      wrap.className = 'carousel';
+      const track = document.createElement('div');
+      track.className = 'carousel-track';
+      GAMES.forEach(g => {
+        const card = document.createElement('div');
+        card.className = 'choice-card';
+        card.tabIndex = 0;
+        card.setAttribute('role', 'button');
+        card.style.setProperty('--c1', g.c1);
+        card.style.setProperty('--c2', g.c2);
+        card.innerHTML = '<div class="card-icon"></div><div class="card-label"></div>';
+        card.querySelector('.card-icon').textContent = g.icon;
+        card.querySelector('.card-label').textContent = g.title;
+        card.onclick = () => goToGame(g.id);
+        card.onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); goToGame(g.id); } };
+        track.appendChild(card);
+      });
+      wrap.appendChild(track);
+      grid.appendChild(wrap);
+      grid.style.display = 'flex';
+    }
 
     function goToGame(id) {
       const game = GAMES.find(g => g.id === id);
       if (!game) return;
       view = 'game';
-      currentGame = id;
       setActiveNav();
       document.body.classList.remove('tv-mode');
       document.getElementById('page-title').textContent = game.title;
@@ -1565,6 +1592,23 @@
         frame.src = game.src + '?v=' + Date.now();   // always fetch the newest version, never a cached copy
       }
       document.getElementById('game').style.display = '';
+
+      // breadcrumb: ← Back  Games › <game>
+      const bc = document.getElementById('breadcrumb');
+      bc.innerHTML = '';
+      const back = document.createElement('button');
+      back.className = 'back-btn';
+      back.textContent = '← Back';
+      back.onclick = goToGames;
+      const home = document.createElement('span');
+      home.className = 'crumb';
+      home.textContent = 'Games';
+      home.onclick = goToGames;
+      const here = document.createElement('span');
+      here.className = 'crumb current';
+      here.textContent = game.title;
+      bc.append(back, home, sep(), here);
+      bc.style.display = 'flex';
     }
 
     function goToKanban() {
@@ -1861,18 +1905,7 @@
     document.getElementById('nav-seating').onclick = goToSeating;
     document.getElementById('nav-kanban').onclick = goToKanban;
 
-    const gamesMenu = document.getElementById('games-menu');
-    gamesMenu.innerHTML = GAMES.map(g =>
-      `<button class="sidebar-link" data-game="${g.id}">${g.title}</button>`).join('');
-    gamesMenu.onclick = e => {
-      const b = e.target.closest('[data-game]');
-      if (b) goToGame(b.dataset.game);
-    };
-    document.getElementById('nav-games').onclick = function () {
-      const open = this.getAttribute('aria-expanded') !== 'true';
-      this.setAttribute('aria-expanded', open);
-      gamesMenu.hidden = !open;
-    };
+    document.getElementById('nav-games').onclick = goToGames;
     document.getElementById('kanban-clear').onclick = clearKanban;
 
     setActiveNav();
