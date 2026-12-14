@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Christmas Hot Seat</title>
+<meta name="claude:search" content="A projector game for English class: one player sits with their back to the screen while their team describes a Christmas word without saying it. It has a big 60-second timer, words that appear one at a time, Correct and Pass buttons and a team scoreboard. Each team is red, green, gold or white, and the snowy background changes to the colour of the team whose turn it is. Similar to Taboo, Heads Up or Password.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--red:#e0313f;--red2:#b81d2c;--card:#fff8ef;--cardInk:#10221a}
+body{--bg:#0d3a2b;--glow:#17603f;--bg2:#08281d;--ink:#fff8ef;--mute:#bcd6c8;--tint:255,255,255;--snow:#fff;--hurry:#ff6b77;--accent:#e0313f;--accentInk:#fff}
+body[data-team=red]{--bg:#b5162b;--glow:#dc2f45;--bg2:#760b19;--mute:#ffd9dd;--hurry:#ffe27a;--accent:#fff8ef;--accentInk:#b5162b}
+body[data-team=gold]{color-scheme:light;--bg:#e0aa22;--glow:#f7cd4f;--bg2:#ad7b0b;--ink:#2a1d00;--mute:#4f3900;--tint:0,0,0;--snow:#fff7dc;--hurry:#9b0f22;--accent:#8a1020;--accentInk:#fff}
+body[data-team=white]{color-scheme:light;--bg:#f2eee6;--glow:#ffffff;--bg2:#d6cfc1;--ink:#0d3a2b;--mute:#4b5d54;--tint:0,0,0;--snow:#a9bdb3;--hurry:#c8102e;--accent:#b5162b;--accentInk:#fff}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% 25%,var(--glow),var(--bg) 55%,var(--bg2));background-attachment:fixed;color:var(--ink);font:17px/1.5 Fredoka,system-ui,sans-serif;overflow-x:clip}
+[hidden]{display:none!important}
+.screen{position:relative;z-index:1;min-height:100vh;display:flex;flex-direction:column;padding:40px clamp(16px,3vw,40px) 20px;max-width:1400px;margin:0 auto}
+#snow{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+#snow i{position:absolute;top:-3vh;border-radius:50%;background:var(--snow);animation:fall linear infinite}
+@keyframes fall{to{transform:translate(5vw,106vh)}}
+.lights{position:fixed;top:0;left:0;right:0;height:30px;z-index:3;display:flex;justify-content:space-around;pointer-events:none;border-top:3px solid #04180f}
+.lights i{width:12px;height:19px;margin-top:3px;border-radius:50%/60% 60% 40% 40%;background:currentColor;box-shadow:0 0 14px 2px currentColor;animation:blink 2.4s infinite}
+.lights i:nth-child(3n){color:#ff4d5a}.lights i:nth-child(3n+1){color:#fff6d8;animation-delay:.8s}.lights i:nth-child(3n+2){color:#7ee0a3;animation-delay:1.6s}
+@keyframes blink{50%{opacity:.45}}
+h1{font-size:clamp(40px,6vw,76px);line-height:1.05;margin:10px 0 8px;font-weight:700}
+.intro{color:var(--mute);max-width:62ch;font-size:19px;margin:0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:20px;margin:24px 0}
+.card{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);border-radius:20px;padding:20px 22px}
+h2{font-size:21px;margin:4px 0 10px;font-weight:600}
+.seg{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
+button{font:inherit;color:inherit;cursor:pointer;border:0;border-radius:14px;min-height:44px;padding:8px 18px;background:rgba(var(--tint),.12)}
+button:hover{background:rgba(var(--tint),.2)}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg);font-weight:600}
+label{display:block;margin-bottom:12px;color:var(--mute)}
+.field{display:block;width:100%;margin-top:4px;font:inherit;font-size:17px;padding:10px 12px;border-radius:12px;border:1px solid rgba(255,255,255,.25);background:rgba(0,0,0,.22);color:var(--ink)}
+textarea.field{height:360px;resize:vertical;line-height:1.4}
+.check{display:flex;gap:12px;align-items:center;color:var(--ink);min-height:44px;margin:0}
+.check input{width:22px;height:22px;margin:0;accent-color:var(--red)}
+.hint{color:var(--mute);font-size:15px;margin:0 0 10px}
+.big,.big:hover{background:var(--accent);color:var(--accentInk);font-size:24px;font-weight:600;padding:14px 42px;min-height:64px;border-radius:18px;box-shadow:0 6px 0 rgba(0,0,0,.28)}
+.big:hover{filter:brightness(1.08)}
+#startGame{align-self:flex-start}
+.top{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center}
+.scores{display:flex;gap:10px;flex-wrap:wrap}
+.team{display:flex;align-items:center;gap:4px;background:var(--c);color:var(--ci);border-radius:16px;padding:6px 8px 6px 16px;border:2px solid rgba(0,0,0,.25);opacity:.72}
+.team.on{opacity:1;outline:4px solid var(--ink);outline-offset:2px}
+.team .n{font-weight:600;font-size:19px;margin-right:4px}
+.team b{font-size:30px;min-width:1.5em;text-align:center}
+.team button{min-height:40px;min-width:40px;padding:0;font-size:22px;border-radius:10px;background:rgba(0,0,0,.18)}
+.tools{display:flex;gap:8px;flex-wrap:wrap}
+.tools button{font-size:15px}
+.stage{flex:1;display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(16px,3vw,48px);align-items:center;padding:24px 0}
+@media(max-width:760px){.stage{grid-template-columns:minmax(0,1fr);justify-items:center}.wordcard{width:100%}}
+.clock{position:relative;width:clamp(150px,21vw,280px);aspect-ratio:1}
+.clock svg{width:100%;height:100%;transform:rotate(-90deg)}
+.clock circle{fill:none;stroke-width:10}
+.track{stroke:rgba(var(--tint),.18)}
+#ring{stroke:var(--ink);stroke-linecap:round;transition:stroke-dashoffset .1s linear}
+#time{position:absolute;inset:0;display:grid;place-items:center;font-size:clamp(52px,7.5vw,104px);font-weight:700}
+.hurry #ring{stroke:var(--hurry)}
+.hurry #time{color:var(--hurry);animation:pulse 1s infinite}
+@keyframes pulse{50%{transform:scale(1.1)}}
+body{transition:background-color .6s}
+.wordcard{background:var(--card);color:var(--cardInk);border:3px solid rgba(0,0,0,.12);border-radius:28px;padding:clamp(20px,3vw,44px);min-height:clamp(260px,44vh,500px);display:flex;flex-direction:column;justify-content:center;text-align:center;box-shadow:0 14px 0 rgba(0,0,0,.25)}
+.lbl{margin:0;font-size:clamp(18px,2vw,28px);color:var(--red2);font-weight:600}
+.word{margin:.15em 0;font-size:clamp(44px,8.5vw,150px);line-height:1.05;font-weight:700;overflow-wrap:break-word}
+.word.mid{font-size:clamp(32px,5vw,76px)}
+.pop{animation:pop .25s ease-out}
+@keyframes pop{from{transform:scale(.85);opacity:0}}
+.wordcard .hint{color:#5a6d63;margin:.8em 0 0}
+.chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:12px}
+.chips button{background:#0d3a2b;color:#fff;font-size:19px}
+.chips button.no{background:#e2dbcf;color:#6d6d6d;text-decoration:line-through}
+.controls{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+.controls button{font-size:clamp(20px,2.3vw,30px);font-weight:600;min-height:72px;padding:12px 40px;border-radius:18px}
+.controls .ok,.controls .ok:hover{background:var(--ink);color:var(--bg);box-shadow:0 6px 0 rgba(0,0,0,.28)}
+.controls .ok:hover{filter:brightness(1.1)}
+.keys{text-align:center;color:var(--mute);font-size:14px;margin:14px 0 0}
+#win{position:fixed;inset:0;z-index:5;display:grid;place-items:center;padding:20px;background:rgba(4,26,18,.9)}
+#win .box{background:var(--card);color:var(--cardInk);border-radius:28px;padding:clamp(24px,4vw,48px);width:min(640px,100%);text-align:center}
+#win h2{font-size:clamp(36px,6vw,64px);line-height:1.05;margin:6px 0 18px}
+.rank{display:flex;justify-content:space-between;font-size:24px;padding:10px 4px;border-top:1px solid #d9d0c2}
+.rank:first-of-type{font-weight:700;color:var(--red2);font-size:30px}
+.row{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:22px}
+#win .row button{background:#0d3a2b;color:#fff}
+.dot{display:inline-block;width:14px;height:14px;border-radius:50%;background:var(--c);border:2px solid rgba(0,0,0,.3);vertical-align:-1px;margin-right:6px}
+@media(prefers-reduced-motion:reduce){#snow{display:none}.lights i,.hurry #time,.pop{animation:none}}
+</style>
+</head>
+<body>
+<div id="snow" aria-hidden="true"></div>
+<div class="lights" id="lights" aria-hidden="true"></div>
+
+<section id="setup" class="screen">
+  <h1>Christmas Hot Seat</h1>
+  <p class="intro">One player sits with their back to the screen. Their team describes the word and the player guesses. Don't say the word or any part of it. No Spanish, no acting.</p>
+  <div class="grid">
+    <div class="card">
+      <h2>Teams</h2>
+      <div class="seg" id="teamCount"></div>
+      <div id="teamNames"></div>
+      <h2>Round time</h2>
+      <div class="seg" id="roundTime"></div>
+      <label class="check"><input type="checkbox" id="penalty"> Passing costs 1 point</label>
+      <label class="check"><input type="checkbox" id="sound"> Sound effects</label>
+    </div>
+    <div class="card">
+      <h2>Words</h2>
+      <p class="hint">One word per line. A line starting with # begins a new section. Sections are played in order (easy first), and words are shuffled within each section.</p>
+      <textarea id="words" class="field" spellcheck="false" aria-label="Word list"></textarea>
+      <p style="margin:10px 0 0"><button id="resetWords" type="button">Restore the Christmas list</button></p>
+    </div>
+  </div>
+  <button class="big" id="startGame" type="button">Start game</button>
+</section>
+
+<section id="game" class="screen" hidden>
+  <div class="top">
+    <div class="scores" id="scores"></div>
+    <div class="tools">
+      <button type="button" id="muteBtn"></button>
+      <button type="button" id="fsBtn">Full screen</button>
+      <button type="button" id="endBtn">End game</button>
+      <button type="button" id="setupBtn">Setup</button>
+    </div>
+  </div>
+  <div class="stage">
+    <div class="clock" id="clock">
+      <svg viewBox="0 0 120 120" aria-hidden="true"><circle class="track" cx="60" cy="60" r="54"/><circle id="ring" cx="60" cy="60" r="54"/></svg>
+      <div id="time" role="timer">60</div>
+    </div>
+    <div class="wordcard" id="card" aria-live="polite"></div>
+  </div>
+  <div class="controls" id="controls"></div>
+  <p class="keys">Keyboard: Space = start / pause / next team · → = correct · ← = pass · F = full screen</p>
+</section>
+
+<div id="win" hidden><div class="box" id="winBox"></div></div>
+
+<script>
+{
+const DEFAULT = `# Easy
+tree
+gift
+Santa
+snow
+snowman
+star
+bell
+candle
+reindeer
+elf
+cookie
+angel
+sleigh
+scarf
+gloves
+cake
+party
+family
+winter
+holiday
+Christmas card
+ice
+# Medium
+chimney
+stocking
+candy cane
+wrapping paper
+fireplace
+carol
+ornament
+gingerbread man
+fireworks
+Christmas Eve
+hot chocolate
+ice skating
+snowball fight
+Christmas lights
+North Pole
+turkey
+Secret Santa
+wreath
+decorations
+Christmas dinner
+ribbon
+penguin
+polar bear
+wish list
+toy
+sled
+jingle bells
+midnight
+# Hard
+mistletoe
+New Year's resolution
+nativity scene
+advent calendar
+nutcracker
+natilla
+buñuelos
+novena
+tinsel
+Christmas cracker
+eggnog
+the Grinch
+Rudolph
+the Three Wise Men
+workshop
+fruitcake
+countdown
+ugly sweater
+Boxing Day
+carol singers
+snowflake
+Christmas jumper
+icicle
+New Year's Eve`;
+const NAMES = ['Reindeer', 'Snowmen', 'Elves', 'Penguins'];
+const COLORS = [
+  {id: 'red', name: 'Red', c: '#c8102e', ci: '#fff'},
+  {id: 'green', name: 'Green', c: '#17784c', ci: '#fff'},
+  {id: 'gold', name: 'Gold', c: '#f0bb2e', ci: '#2a1d00'},
+  {id: 'white', name: 'White', c: '#ffffff', ci: '#10221a'}
+];
+const setTheme = id => { if (id) document.body.dataset.team = id; else delete document.body.dataset.team; };
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const load = (k, d) => { try { const v = localStorage.getItem('hotseat-' + k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } };
+const save = (k, v) => { try { localStorage.setItem('hotseat-' + k, JSON.stringify(v)); } catch (e) {} };
+const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+
+const cfg = Object.assign({count: 2, names: NAMES.slice(), time: 60, penalty: false, sound: true, words: DEFAULT}, load('cfg', {}));
+let teams = [], turn = 0, queue = [], used = [], cur = '', phase = 'ready', total = 60000, remain = 60000, endAt = 0, iv = null, round = [], lastSec = null, ac = null;
+
+// decoration
+$('snow').innerHTML = Array.from({length: 45}, () => {
+  const s = 3 + Math.random() * 6;
+  return `<i style="left:${Math.random() * 100}%;width:${s}px;height:${s}px;opacity:${(.35 + Math.random() * .5).toFixed(2)};animation-duration:${(9 + Math.random() * 12).toFixed(1)}s;animation-delay:-${(Math.random() * 20).toFixed(1)}s"></i>`;
+}).join('');
+$('lights').innerHTML = '<i></i>'.repeat(24);
+
+// setup screen
+function seg(el, vals, current, fmt, set) {
+  el.innerHTML = vals.map(v => `<button type="button" data-v="${v}" aria-pressed="${v === current}">${fmt(v)}</button>`).join('');
+  el.onclick = e => { const b = e.target.closest('button'); if (b) { set(+b.dataset.v); renderSetup(); } };
+}
+function renderSetup() {
+  seg($('teamCount'), [2, 3, 4], cfg.count, v => v + ' teams', v => cfg.count = v);
+  seg($('roundTime'), [45, 60, 90], cfg.time, v => v + ' seconds', v => cfg.time = v);
+  $('teamNames').innerHTML = Array.from({length: cfg.count}, (_, i) =>
+    `<label><span class="dot" style="--c:${COLORS[i].c}"></span>${COLORS[i].name} team name<input class="field" data-i="${i}" maxlength="18" value="${esc(cfg.names[i] || NAMES[i])}"></label>`).join('');
+  $('penalty').checked = cfg.penalty;
+  $('sound').checked = cfg.sound;
+  $('words').value = cfg.words;
+  save('cfg', cfg);
+}
+$('teamNames').oninput = e => { cfg.names[e.target.dataset.i] = e.target.value; save('cfg', cfg); };
+$('penalty').onchange = e => { cfg.penalty = e.target.checked; save('cfg', cfg); };
+$('sound').onchange = e => { cfg.sound = e.target.checked; save('cfg', cfg); };
+$('words').oninput = e => { cfg.words = e.target.value; save('cfg', cfg); };
+$('resetWords').onclick = () => { cfg.words = DEFAULT; renderSetup(); };
+
+function buildQueue() {
+  const tiers = [[]];
+  cfg.words.split('\n').forEach(l => {
+    l = l.trim();
+    if (!l) return;
+    if (l[0] === '#') { if (tiers[tiers.length - 1].length) tiers.push([]); return; }
+    tiers[tiers.length - 1].push(l);
+  });
+  return tiers.flatMap(shuffle);
+}
+function nextWord() {
+  if (!queue.length) { queue = shuffle(used); used = []; }
+  return queue.shift() || '(no words left)';
+}
+
+// sound
+function initAudio() {
+  if (ac) { if (ac.state === 'suspended') ac.resume().catch(() => {}); return; }
+  try { ac = new (window.AudioContext || window.webkitAudioContext)(); } catch (e) { ac = null; }
+}
+function beep(freq, dur, type = 'sine', vol = .2, delay = 0) {
+  if (!cfg.sound || !ac) return;
+  const t = ac.currentTime + delay, o = ac.createOscillator(), g = ac.createGain();
+  o.type = type; o.frequency.value = freq;
+  g.gain.setValueAtTime(vol, t); g.gain.exponentialRampToValueAtTime(.001, t + dur);
+  o.connect(g).connect(ac.destination); o.start(t); o.stop(t + dur);
+}
+const sfx = {
+  correct: () => { beep(880, .15); beep(1320, .3, 'sine', .2, .1); },
+  pass: () => beep(200, .25, 'triangle', .25),
+  tick: () => beep(1100, .06, 'square', .06),
+  end: () => { beep(180, .9, 'sawtooth', .22); beep(120, .9, 'sawtooth', .18, .05); },
+  start: () => { beep(660, .12); beep(990, .2, 'sine', .2, .12); }
+};
+
+// game
+function startGame() {
+  teams = cfg.names.slice(0, cfg.count).map((n, i) => ({name: (n || '').trim() || NAMES[i], score: 0, col: COLORS[i]}));
+  turn = 0; queue = buildQueue(); used = []; phase = 'ready';
+  total = remain = cfg.time * 1000;
+  $('setup').hidden = true; $('win').hidden = true; $('game').hidden = false;
+  render();
+}
+function startRound() {
+  initAudio();
+  total = remain = cfg.time * 1000; round = []; lastSec = null;
+  cur = nextWord(); phase = 'playing'; sfx.start(); run();
+}
+function run() {
+  endAt = performance.now() + remain; clearInterval(iv);
+  iv = setInterval(tick, 100); render();
+}
+function tick() {
+  remain = Math.max(0, endAt - performance.now());
+  const s = Math.ceil(remain / 1000);
+  if (s !== lastSec) { lastSec = s; if (s <= 10 && s > 0) sfx.tick(); }
+  if (remain <= 0) return endRound();
+  drawClock();
+}
+function pause() { remain = Math.max(0, endAt - performance.now()); clearInterval(iv); phase = 'paused'; render(); }
+function resume() { initAudio(); phase = 'playing'; run(); }
+function endRound() {
+  clearInterval(iv); remain = 0;
+  if (phase === 'playing' || phase === 'paused') { queue.unshift(cur); sfx.end(); }
+  phase = 'over'; render();
+}
+function correct() {
+  round.push({w: cur, ok: true}); teams[turn].score++; used.push(cur);
+  cur = nextWord(); sfx.correct(); render(true);
+}
+function pass() {
+  round.push({w: cur, ok: false}); if (cfg.penalty) teams[turn].score--; queue.push(cur);
+  cur = nextWord(); sfx.pass(); render(true);
+}
+function nextTeam() { turn = (turn + 1) % teams.length; phase = 'ready'; total = remain = cfg.time * 1000; render(); }
+function toggleWord(i) {
+  const r = round[i], d = 1 + (cfg.penalty ? 1 : 0);
+  r.ok = !r.ok; teams[turn].score += r.ok ? d : -d; render();
+}
+function endGame() {
+  if (phase === 'playing') { clearInterval(iv); queue.unshift(cur); phase = 'ready'; }
+  const ranked = teams.slice().sort((a, b) => b.score - a.score);
+  const tie = ranked.length > 1 && ranked[0].score === ranked[1].score;
+  setTheme(tie ? '' : ranked[0].col.id);
+  $('winBox').innerHTML = `<p class="lbl">Final scores</p><h2>${tie ? "It's a tie!" : esc(ranked[0].name) + ' win!'}</h2>` +
+    ranked.map(t => `<div class="rank"><span>${esc(t.name)}</span><span>${t.score}</span></div>`).join('') +
+    `<div class="row"><button type="button" data-a="again">Play again</button><button type="button" data-a="back">Keep playing</button><button type="button" data-a="setup">Setup</button></div>`;
+  $('win').hidden = false;
+  if (cfg.sound) { initAudio(); [523, 659, 784, 1047].forEach((f, i) => beep(f, .35, 'sine', .2, i * .14)); }
+}
+
+// drawing
+const C = 2 * Math.PI * 54;
+$('ring').style.strokeDasharray = C;
+function drawClock() {
+  $('ring').style.strokeDashoffset = C * (1 - remain / total);
+  $('time').textContent = Math.ceil(remain / 1000);
+  $('clock').classList.toggle('hurry', phase === 'playing' && remain <= 10000);
+}
+function render(popWord) {
+  setTheme(teams[turn].col.id);
+  $('scores').innerHTML = teams.map((t, i) =>
+    `<div class="team${i === turn ? ' on' : ''}" style="--c:${t.col.c};--ci:${t.col.ci}"><span class="n">${esc(t.name)}</span><button type="button" data-a="minus" data-i="${i}" aria-label="Take a point from ${esc(t.name)}">−</button><b>${t.score}</b><button type="button" data-a="plus" data-i="${i}" aria-label="Give a point to ${esc(t.name)}">+</button></div>`).join('');
+  const team = esc(teams[turn].name), got = round.filter(r => r.ok).length;
+  let card = '', ctl = '';
+  if (phase === 'ready') {
+    card = `<p class="lbl">${team}, it's your turn</p><p class="word mid">Who's in the hot seat?</p><p class="hint">Sit with your back to the screen. Your team has ${cfg.time} seconds.</p>`;
+    ctl = `<button type="button" class="big" data-a="start">Start round</button>`;
+  } else if (phase === 'playing') {
+    card = `<p class="lbl">${team} · ${got} correct</p><p class="word${popWord ? ' pop' : ''}">${esc(cur)}</p>`;
+    ctl = `<button type="button" data-a="pass">← Pass</button><button type="button" data-a="pause">Pause</button><button type="button" class="ok" data-a="correct">Correct →</button>`;
+  } else if (phase === 'paused') {
+    card = `<p class="lbl">${team}</p><p class="word mid">Paused</p><p class="hint">The word is hidden while the game is paused.</p>`;
+    ctl = `<button type="button" class="big" data-a="resume">Resume</button><button type="button" data-a="stop">End round now</button>`;
+  } else {
+    card = `<p class="lbl">Time's up!</p><p class="word mid">${team} got ${got}</p>` +
+      (round.length ? `<div class="chips">${round.map((r, i) => `<button type="button" data-a="toggle" data-i="${i}" class="${r.ok ? '' : 'no'}" aria-pressed="${r.ok}">${esc(r.w)}</button>`).join('')}</div><p class="hint">Tap a word to change it between correct and passed if you made a mistake.</p>` : '');
+    ctl = `<button type="button" class="big" data-a="next">Next team →</button>`;
+  }
+  $('card').innerHTML = card;
+  $('controls').innerHTML = ctl;
+  $('muteBtn').textContent = cfg.sound ? 'Sound on' : 'Sound off';
+  drawClock();
+}
+
+// events
+const actions = {
+  start: startRound, pause, resume, stop: endRound, correct, pass, next: nextTeam,
+  plus: i => { teams[i].score++; render(); },
+  minus: i => { teams[i].score--; render(); },
+  toggle: toggleWord,
+  again: () => { teams.forEach(t => t.score = 0); turn = 0; phase = 'ready'; $('win').hidden = true; render(); },
+  back: () => { $('win').hidden = true; render(); },
+  setup: () => { clearInterval(iv); setTheme(''); $('win').hidden = true; $('game').hidden = true; $('setup').hidden = false; renderSetup(); }
+};
+document.addEventListener('click', e => {
+  const b = e.target.closest('[data-a]');
+  if (b && actions[b.dataset.a]) actions[b.dataset.a](+b.dataset.i);
+});
+$('startGame').onclick = startGame;
+$('endBtn').onclick = endGame;
+$('setupBtn').onclick = actions.setup;
+$('muteBtn').onclick = () => { cfg.sound = !cfg.sound; save('cfg', cfg); if (cfg.sound) initAudio(); render(); };
+function fullscreen() {
+  try {
+    if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
+    else document.documentElement.requestFullscreen().catch(() => {});
+  } catch (e) {}
+}
+$('fsBtn').onclick = fullscreen;
+document.addEventListener('keydown', e => {
+  if ($('game').hidden || e.target.matches('input,textarea') || e.ctrlKey || e.metaKey || e.altKey) return;
+  const k = e.key;
+  if (!$('win').hidden) { if (k === 'Escape') actions.back(); return; }
+  if (k === 'f' || k === 'F') return fullscreen();
+  if (k === ' ') {
+    e.preventDefault();
+    if (document.activeElement && document.activeElement.blur) document.activeElement.blur();
+    ({ready: startRound, playing: pause, paused: resume, over: nextTeam})[phase]();
+  } else if ((k === 'ArrowRight' || k === 'Enter') && phase === 'playing') { e.preventDefault(); correct(); }
+  else if (k === 'ArrowRight' && phase === 'over') nextTeam();
+  else if ((k === 'ArrowLeft' || k === 'p' || k === 'P') && phase === 'playing') { e.preventDefault(); pass(); }
+});
+
+renderSetup();
+}
+</script>
+</body>
+</html>

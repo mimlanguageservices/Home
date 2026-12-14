@@ -219,6 +219,14 @@
       color: #fff;
     }
 
+    /* ── Games pop-out menu ── */
+    .sidebar-toggle { display: flex; justify-content: space-between; align-items: center; }
+    .sidebar-toggle .caret { font-size: 0.75rem; transition: transform 0.15s ease; }
+    .sidebar-toggle[aria-expanded="true"] .caret { transform: rotate(90deg); }
+    .sidebar-sub { margin: 0 0 0.4rem 0.7rem; padding-left: 0.5rem; border-left: 2px solid #e2e8f0; }
+    .sidebar-sub .sidebar-link { font-weight: 500; font-size: 0.88rem; padding: 0.5rem 0.7rem; }
+    .game-wrap { max-width: 1400px; }
+
     /* ── Breadcrumb ── */
     .breadcrumb {
       display: flex;
@@ -762,6 +770,10 @@
 
   <div class="group-splitter-wrap" id="seating" style="display:none">
     <iframe id="seating-frame" title="Seating Arrangement"></iframe>
+  </div>
+
+  <div class="group-splitter-wrap game-wrap" id="game" style="display:none">
+    <iframe id="game-frame" title="Game" allow="fullscreen; autoplay" allowfullscreen></iframe>
   </div>
 
   <script>

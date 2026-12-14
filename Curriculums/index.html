@@ -219,6 +219,14 @@
       color: #fff;
     }
 
+    /* ── Games pop-out menu ── */
+    .sidebar-toggle { display: flex; justify-content: space-between; align-items: center; }
+    .sidebar-toggle .caret { font-size: 0.75rem; transition: transform 0.15s ease; }
+    .sidebar-toggle[aria-expanded="true"] .caret { transform: rotate(90deg); }
+    .sidebar-sub { margin: 0 0 0.4rem 0.7rem; padding-left: 0.5rem; border-left: 2px solid #e2e8f0; }
+    .sidebar-sub .sidebar-link { font-weight: 500; font-size: 0.88rem; padding: 0.5rem 0.7rem; }
+    .game-wrap { max-width: 1400px; }
+
     /* ── Breadcrumb ── */
     .breadcrumb {
       display: flex;
@@ -758,6 +766,8 @@
       <button class="sidebar-link" id="nav-group-splitter">Group Splitter</button>
       <button class="sidebar-link" id="nav-seating">Seating Arrangement</button>
       <button class="sidebar-link" id="nav-kanban">Kanban</button>
+      <button class="sidebar-link sidebar-toggle" id="nav-games" aria-expanded="false" aria-controls="games-menu">Games <span class="caret" aria-hidden="true">▸</span></button>
+      <div class="sidebar-sub" id="games-menu" hidden></div>
     </div>
   </nav>
 
@@ -783,6 +793,10 @@
 
   <div class="group-splitter-wrap" id="seating" style="display:none">
     <iframe id="seating-frame" title="Seating Arrangement"></iframe>
+  </div>
+
+  <div class="group-splitter-wrap game-wrap" id="game" style="display:none">
+    <iframe id="game-frame" title="Game" allow="fullscreen; autoplay" allowfullscreen></iframe>
   </div>
 
   <div class="kanban-wrap" id="kanban" style="display:none">
@@ -973,6 +987,8 @@
       document.getElementById('nav-group-splitter').classList.toggle('active', view === 'group-splitter');
       document.getElementById('nav-seating').classList.toggle('active', view === 'seating');
       document.getElementById('nav-kanban').classList.toggle('active', view === 'kanban');
+      document.querySelectorAll('#games-menu [data-game]').forEach(b =>
+        b.classList.toggle('active', view === 'game' && b.dataset.game === currentGame));
     }
 
     function hideAllPanels() {
@@ -985,6 +1001,7 @@
       document.getElementById('group-splitter').style.display = 'none';
       document.getElementById('seating').style.display = 'none';
       document.getElementById('kanban').style.display = 'none';
+      document.getElementById('game').style.display = 'none';
     }
 
     function setCornerVideo(url) {
@@ -1522,6 +1539,34 @@
       document.getElementById('seating').style.display = '';
     }
 
+    // ── Games (sidebar pop-out). To add a game, add one line here. ──
+    const GAMES = [
+      { id: 'christmas-hot-seat', title: 'Christmas Hot Seat', subtitle: 'Describe the word without saying it: one player in the hot seat, 60 seconds per team', src: '../Rochester/Games/Christmas-Hot-Seat.html' }
+    ];
+    var currentGame = null;   // var, not let: setActiveNav may run before this line during page load
+
+    function goToGame(id) {
+      const game = GAMES.find(g => g.id === id);
+      if (!game) return;
+      view = 'game';
+      currentGame = id;
+      setActiveNav();
+      document.body.classList.remove('tv-mode');
+      document.getElementById('page-title').textContent = game.title;
+      document.getElementById('subtitle').textContent = game.subtitle;
+      setCornerVideo(null);
+
+      hideAllPanels();
+      // Keep a game loaded while switching views, so scores aren't lost; reload only for a different game.
+      const frame = document.getElementById('game-frame');
+      if (frame.dataset.game !== id) {
+        frame.dataset.game = id;
+        frame.title = game.title;
+        frame.src = game.src + '?v=' + Date.now();   // always fetch the newest version, never a cached copy
+      }
+      document.getElementById('game').style.display = '';
+    }
+
     function goToKanban() {
       view = 'kanban';
       setActiveNav();
@@ -1815,6 +1860,19 @@
     document.getElementById('nav-group-splitter').onclick = goToGroupSplitter;
     document.getElementById('nav-seating').onclick = goToSeating;
     document.getElementById('nav-kanban').onclick = goToKanban;
+
+    const gamesMenu = document.getElementById('games-menu');
+    gamesMenu.innerHTML = GAMES.map(g =>
+      `<button class="sidebar-link" data-game="${g.id}">${g.title}</button>`).join('');
+    gamesMenu.onclick = e => {
+      const b = e.target.closest('[data-game]');
+      if (b) goToGame(b.dataset.game);
+    };
+    document.getElementById('nav-games').onclick = function () {
+      const open = this.getAttribute('aria-expanded') !== 'true';
+      this.setAttribute('aria-expanded', open);
+      gamesMenu.hidden = !open;
+    };
     document.getElementById('kanban-clear').onclick = clearKanban;
 
     setActiveNav();
