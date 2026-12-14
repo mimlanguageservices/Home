@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Story Chain</title>
+<meta name="claude:search" content="A projector storytelling game for English class: the class builds a story one sentence at a time from a random opening line. Twist cards pop up every few turns and must be worked into the story, an optional must-use word challenges each speaker, and a turn timer keeps it moving. The teacher can type sentences so the whole story grows on screen.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0e6170;--glow:#1a8a9c;--bg2:#08404a;--ink:#fff8ef;--mute:#c6e3e7;--sun:#ffc83d;--coral:#ff6b4a;--card:#fff8ef;--cardInk:#13262b}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 40% 20%,var(--glow),var(--bg) 55%,var(--bg2));background-attachment:fixed;color:var(--ink);font:17px/1.5 Fredoka,system-ui,sans-serif;overflow-x:clip}
+[hidden]{display:none!important}
+.wrap{min-height:100vh;display:flex;flex-direction:column;gap:18px;padding:16px clamp(14px,2.5vw,36px) 18px;max-width:1500px;margin:0 auto}
+button{font:inherit;color:inherit;cursor:pointer;border:0;border-radius:14px;min-height:44px;padding:8px 18px;background:rgba(255,255,255,.14)}
+button:hover{background:rgba(255,255,255,.24)}
+:focus-visible{outline:3px solid #fff;outline-offset:3px}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+h1{margin:0;font-size:clamp(30px,4vw,54px);line-height:1.05;font-weight:700}
+.tools{display:flex;gap:8px;flex-wrap:wrap}
+.tools button{font-size:15px}
+.main{flex:1;display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:clamp(14px,2vw,28px)}
+@media(max-width:900px){.main{grid-template-columns:minmax(0,1fr)}}
+.story{background:var(--card);color:var(--cardInk);border-radius:28px;padding:clamp(20px,3vw,40px);box-shadow:0 12px 0 rgba(0,0,0,.22);display:flex;flex-direction:column;gap:14px;max-height:calc(100vh - 230px);min-height:340px}
+.lbl{margin:0;font-weight:600;color:#0e6170;font-size:clamp(17px,1.6vw,22px)}
+.opening{margin:0;font-size:clamp(28px,3.6vw,56px);line-height:1.15;font-weight:700}
+.log{flex:1;overflow-y:auto;display:flex;flex-direction:column;gap:8px;font-size:clamp(18px,1.8vw,26px);line-height:1.35;padding-right:6px}
+.log p{margin:0}
+.log .n{display:inline-block;min-width:1.8em;color:#7b8a8e;font-weight:600}
+.log .tw{background:var(--sun);border-radius:12px;padding:4px 12px;font-weight:600;align-self:flex-start}
+.log .end{background:var(--coral);color:#fff;border-radius:12px;padding:4px 12px;font-weight:600;align-self:flex-start}
+.add{display:flex;gap:10px}
+.add input{flex:1;font:inherit;font-size:17px;padding:10px 14px;border-radius:12px;border:2px solid #d8cfbf;background:#fff;color:var(--cardInk)}
+.add button{background:#0e6170;color:#fff}
+.side{display:flex;flex-direction:column;gap:16px}
+.turn{display:flex;align-items:center;gap:18px;background:rgba(255,255,255,.1);border-radius:22px;padding:16px 20px}
+.clock{position:relative;width:clamp(110px,11vw,150px);aspect-ratio:1;flex:none}
+.clock svg{width:100%;height:100%;transform:rotate(-90deg)}
+.clock circle{fill:none;stroke-width:11}
+.track{stroke:rgba(255,255,255,.18)}
+#ring{stroke:var(--ink);stroke-linecap:round;transition:stroke-dashoffset .2s linear}
+#time{position:absolute;inset:0;display:grid;place-items:center;font-size:clamp(36px,4vw,54px);font-weight:700}
+.hurry #ring{stroke:var(--sun)}
+.hurry #time{color:var(--sun)}
+.turn h2{margin:0;font-size:clamp(28px,3vw,44px);line-height:1.05}
+.turn p{margin:4px 0 0;color:var(--mute);font-size:17px}
+.cardx{border-radius:22px;padding:18px 22px;box-shadow:0 8px 0 rgba(0,0,0,.2)}
+.cardx .k{margin:0;font-weight:600;font-size:17px;opacity:.8}
+.cardx .v{margin:.1em 0 0;font-size:clamp(24px,2.6vw,38px);line-height:1.15;font-weight:700}
+.twist{background:var(--sun);color:#2b2100}
+.word{background:var(--card);color:var(--cardInk)}
+.ending{background:var(--coral);color:#fff}
+.flip{animation:flip .45s ease-out}
+@keyframes flip{from{transform:rotateX(80deg) scale(.9);opacity:0}}
+.controls{display:flex;gap:12px;flex-wrap:wrap;justify-content:center}
+.controls button{font-size:clamp(18px,1.9vw,24px);font-weight:600;min-height:62px;padding:10px 28px;border-radius:16px}
+.controls .go{background:var(--sun);color:#2b2100;box-shadow:0 6px 0 rgba(0,0,0,.25)}
+.keys{text-align:center;color:var(--mute);font-size:14px;margin:0}
+dialog{border:0;border-radius:22px;padding:0;width:min(560px,94vw);background:var(--card);color:var(--cardInk)}
+dialog::backdrop{background:rgba(4,20,24,.75)}
+.dlg{padding:22px 24px;display:flex;flex-direction:column;gap:6px}
+.dlg h2{margin:0 0 6px;font-size:28px}
+.dlg h3{margin:10px 0 4px;font-size:18px}
+.seg{display:flex;gap:8px;flex-wrap:wrap}
+.seg button{background:#e6ddcd}
+.seg button[aria-pressed=true]{background:#0e6170;color:#fff;font-weight:600}
+.dlg .row{display:flex;justify-content:flex-end;margin-top:14px}
+.dlg .ok{background:#13262b;color:#fff}
+@media(prefers-reduced-motion:reduce){.flip{animation:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>Story Chain</h1>
+    <div class="tools">
+      <button type="button" id="setBtn">Settings</button>
+      <button type="button" id="muteBtn"></button>
+      <button type="button" id="fsBtn">Full screen</button>
+    </div>
+  </header>
+
+  <div class="main">
+    <section class="story" aria-label="The story so far">
+      <p class="lbl">Once upon a time…</p>
+      <p class="opening" id="opening"></p>
+      <div class="log" id="log" aria-live="polite"></div>
+      <form class="add" id="addForm">
+        <input id="line" placeholder="Type the sentence a student says (optional)" autocomplete="off" aria-label="Sentence to add">
+        <button type="submit">Add</button>
+      </form>
+    </section>
+
+    <aside class="side">
+      <div class="turn">
+        <div class="clock" id="clock">
+          <svg viewBox="0 0 120 120" aria-hidden="true"><circle class="track" cx="60" cy="60" r="52"/><circle id="ring" cx="60" cy="60" r="52"/></svg>
+          <div id="time">20</div>
+        </div>
+        <div>
+          <h2 id="turnNo">Turn 1</h2>
+          <p id="turnInfo"></p>
+        </div>
+      </div>
+      <div class="cardx word" id="wordCard" hidden><p class="k">Use this word in your sentence</p><p class="v" id="word"></p></div>
+      <div class="cardx twist" id="twistCard" hidden><p class="k">Twist! Put this in the next sentence</p><p class="v" id="twist"></p></div>
+      <div class="cardx ending" id="endCard" hidden><p class="k">Time to finish</p><p class="v">The next 3 sentences must end the story.</p></div>
+    </aside>
+  </div>
+
+  <div class="controls">
+    <button type="button" id="newBtn">New story</button>
+    <button type="button" id="twistBtn">Twist now</button>
+    <button type="button" id="endBtn">Ending</button>
+    <button type="button" class="go" id="nextBtn">Next turn →</button>
+  </div>
+  <p class="keys">Keyboard: Space = next turn · T = twist · E = ending · W = new word · N = new story · F = full screen</p>
+</div>
+
+<dialog id="dlg">
+  <form class="dlg" method="dialog">
+    <h2>Settings</h2>
+    <h3>Twist card every</h3><div class="seg" id="sTwist"></div>
+    <h3>Time per turn</h3><div class="seg" id="sTime"></div>
+    <h3>Must-use word each turn</h3><div class="seg" id="sWord"></div>
+    <h3>Ending card after</h3><div class="seg" id="sEnd"></div>
+    <div class="row"><button type="submit" class="ok">Done</button></div>
+  </form>
+</dialog>
+
+<script>
+{
+const STARTERS = [
+  "The lift stopped between two floors, and the lights went out.",
+  "When Sam opened the box, it started to talk.",
+  "Nobody believed me when I said our teacher was a robot.",
+  "The map in Grandma's attic had a big red X on our school.",
+  "On the first day of the holidays, every phone in the town stopped working.",
+  "The new student had a strange tattoo of a dragon on her hand.",
+  "I woke up and I was ten centimetres tall.",
+  "The football flew over the wall and into the garden nobody ever visits.",
+  "A message appeared on the board: 'Don't open the door at 3 o'clock.'",
+  "Our class trip to the museum went very, very wrong.",
+  "The dog next door started barking in perfect English.",
+  "It was raining frogs when we left the house this morning.",
+  "My best friend called me at midnight and whispered, 'Come to the park. Now.'",
+  "The old bus took us to a city that wasn't on any map.",
+  "One morning, all the adults in the world had disappeared.",
+  "I found a phone on the beach with 47 missed calls from 'Future Me'.",
+  "The chef tasted the soup and screamed.",
+  "Every time Lucas sneezed, something in the room turned to gold.",
+  "The spaceship landed in the middle of the school football match.",
+  "Behind the library shelf, there was a small wooden door.",
+  "The video game character looked out of the screen and said my name.",
+  "Our family won a holiday to an island, but the island moved.",
+  "The last thing I remember is pressing the big green button.",
+  "There was a knock at the window. We live on the 15th floor.",
+  "The ice cream van played music, but there was no driver."
+];
+const TWISTS = [
+  "It starts to snow, even though it's summer.",
+  "Someone has been lying the whole time.",
+  "A famous person arrives.",
+  "The main character loses their memory.",
+  "Everything turns upside down.",
+  "An animal starts helping them.",
+  "The power goes out.",
+  "It was all a dream… or was it?",
+  "A secret twin appears.",
+  "They find a lot of money.",
+  "Someone falls in love.",
+  "A storm begins.",
+  "Time goes back one hour.",
+  "The police arrive.",
+  "A door that was locked is now open.",
+  "Everyone starts speaking a different language.",
+  "Somebody gets a mysterious phone call.",
+  "The main character can suddenly fly.",
+  "They are not on Earth any more.",
+  "A friend becomes an enemy.",
+  "Something is stolen.",
+  "They have only five minutes left.",
+  "A giant appears.",
+  "The floor begins to shake.",
+  "A ghost tells them a secret.",
+  "They wake up in a different century.",
+  "Someone shouts 'Stop!'",
+  "The villain is actually very nice.",
+  "Everybody falls asleep except one person.",
+  "A bad smell fills the room.",
+  "The sun disappears.",
+  "A small child has the answer.",
+  "They find a message in a bottle.",
+  "A wish comes true, but not in a good way.",
+  "Their phone battery dies at the worst moment.",
+  "A song is the key to everything.",
+  "Somebody's shoes are magic.",
+  "They have to choose between two friends.",
+  "It's suddenly their birthday.",
+  "A robot asks for help."
+];
+const WORDS = ["suddenly","banana","whisper","enormous","invisible","scream","helicopter","secret","terrified","midnight","jungle","explode","grandmother","sandwich","although","pirate","camera","laugh","dangerous","unfortunately","volcano","delicious","teacher","escape","penguin","mirror","furious","rocket","hide","treasure","however","shark","exhausted","umbrella","magic","then","pizza","dinosaur","quietly","alarm","brave","spider","library","finally","crown","lonely","because","wizard","football","ghost"];
+
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const load = (k, d) => { try { const v = localStorage.getItem('chain-' + k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } };
+const save = (k, v) => { try { localStorage.setItem('chain-' + k, JSON.stringify(v)); } catch (e) {} };
+const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const deck = arr => { let q = []; return () => { if (!q.length) q = shuffle(arr); return q.shift(); }; };
+const nextStarter = deck(STARTERS), nextTwist = deck(TWISTS), nextWord = deck(WORDS);
+
+const cfg = Object.assign({twist: 4, time: 20, word: 0, end: 16, sound: 1}, load('cfg', {}));
+let turn = 1, sentences = 0, iv = null, remain = 0, ac = null, ended = false;
+
+function beep(freq, dur, vol = .15, delay = 0, type = 'sine') {
+  if (!cfg.sound || !ac) return;
+  const t = ac.currentTime + delay, o = ac.createOscillator(), g = ac.createGain();
+  o.type = type; o.frequency.value = freq; g.gain.setValueAtTime(vol, t); g.gain.exponentialRampToValueAtTime(.001, t + dur);
+  o.connect(g).connect(ac.destination); o.start(t); o.stop(t + dur);
+}
+function initAudio() { try { if (!ac) ac = new (window.AudioContext || window.webkitAudioContext)(); if (ac.state === 'suspended') ac.resume(); } catch (e) { ac = null; } }
+
+const C = 2 * Math.PI * 52;
+$('ring').style.strokeDasharray = C;
+function drawClock() {
+  const t = cfg.time;
+  $('time').textContent = t ? Math.ceil(remain) : '∞';
+  $('ring').style.strokeDashoffset = t ? C * (1 - remain / t) : 0;
+  $('clock').classList.toggle('hurry', !!t && remain <= 5 && remain > 0);
+}
+function startClock() {
+  clearInterval(iv); remain = cfg.time; drawClock();
+  if (!cfg.time) return;
+  let last = Math.ceil(remain);
+  iv = setInterval(() => {
+    remain = Math.max(0, remain - .2); drawClock();
+    const s = Math.ceil(remain);
+    if (s !== last) { last = s; if (s <= 5 && s > 0) beep(1000, .05, .07, 0, 'square'); }
+    if (remain <= 0) { clearInterval(iv); beep(220, .5, .2, 0, 'triangle'); }
+  }, 200);
+}
+function flip(el) { el.classList.remove('flip'); void el.offsetWidth; el.classList.add('flip'); }
+function info() {
+  const bits = [];
+  if (cfg.twist && !ended) { const n = cfg.twist - ((turn - 1) % cfg.twist); bits.push(n === cfg.twist && turn > 1 ? 'Twist this turn!' : `Twist in ${n} turn${n > 1 ? 's' : ''}`); }
+  if (cfg.end && !ended) bits.push(`Ending at turn ${cfg.end}`);
+  $('turnNo').textContent = 'Turn ' + turn;
+  $('turnInfo').textContent = bits.join(' · ') || 'Keep the story going!';
+}
+function showWord() {
+  $('wordCard').hidden = !cfg.word;
+  if (cfg.word) { $('word').textContent = nextWord(); flip($('wordCard')); }
+}
+function twist() {
+  const t = nextTwist();
+  $('twist').textContent = t; $('twistCard').hidden = false; flip($('twistCard'));
+  addLog(`<p class="tw">Twist: ${esc(t)}</p>`);
+  beep(784, .12); beep(1175, .25, .15, .1);
+}
+function ending() {
+  if (ended) return;
+  ended = true; $('endCard').hidden = false; flip($('endCard'));
+  addLog('<p class="end">The ending starts here</p>');
+  beep(523, .2); beep(392, .4, .15, .18); info();
+}
+function addLog(html) { $('log').insertAdjacentHTML('beforeend', html); $('log').scrollTop = $('log').scrollHeight; }
+function nextTurn() {
+  initAudio();
+  turn++;
+  $('twistCard').hidden = true;
+  if (cfg.twist && !ended && (turn - 1) % cfg.twist === 0) twist();
+  if (cfg.end && !ended && turn >= cfg.end) ending();
+  showWord(); info(); startClock();
+}
+function newStory() {
+  clearInterval(iv);
+  turn = 1; sentences = 0; ended = false;
+  $('opening').textContent = nextStarter(); flip($('opening'));
+  $('log').innerHTML = '';
+  $('twistCard').hidden = true; $('endCard').hidden = true;
+  showWord(); info(); remain = cfg.time; drawClock();
+}
+
+// settings
+function seg(id, vals, key, fmt) {
+  const el = $(id);
+  el.innerHTML = vals.map(v => `<button type="button" data-v="${v}" aria-pressed="${cfg[key] === v}">${fmt(v)}</button>`).join('');
+  el.onclick = e => { const b = e.target.closest('button'); if (!b) return; cfg[key] = +b.dataset.v; save('cfg', cfg); renderSettings(); info(); showWord(); remain = cfg.time; drawClock(); };
+}
+function renderSettings() {
+  seg('sTwist', [3, 4, 5, 0], 'twist', v => v ? v + ' turns' : 'Off');
+  seg('sTime', [15, 20, 30, 0], 'time', v => v ? v + ' seconds' : 'No timer');
+  seg('sWord', [1, 0], 'word', v => v ? 'On' : 'Off');
+  seg('sEnd', [12, 16, 20, 0], 'end', v => v ? v + ' turns' : 'Off');
+  $('muteBtn').textContent = cfg.sound ? 'Sound on' : 'Sound off';
+}
+
+$('addForm').onsubmit = e => {
+  e.preventDefault();
+  const v = $('line').value.trim(); if (!v) return;
+  sentences++;
+  addLog(`<p><span class="n">${sentences}.</span>${esc(v)}</p>`);
+  $('line').value = '';
+};
+$('nextBtn').onclick = nextTurn;
+$('twistBtn').onclick = () => { initAudio(); twist(); };
+$('endBtn').onclick = () => { initAudio(); ending(); };
+$('newBtn').onclick = newStory;
+$('setBtn').onclick = () => { renderSettings(); try { $('dlg').showModal(); } catch (e) { $('dlg').setAttribute('open', ''); } };
+$('muteBtn').onclick = () => { cfg.sound = cfg.sound ? 0 : 1; save('cfg', cfg); renderSettings(); };
+function fullscreen() {
+  try {
+    if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
+    else document.documentElement.requestFullscreen().catch(() => {});
+  } catch (e) {}
+}
+$('fsBtn').onclick = fullscreen;
+document.addEventListener('keydown', e => {
+  if ($('dlg').open || e.target.matches('input,textarea') || e.ctrlKey || e.metaKey || e.altKey) return;
+  const k = e.key.toLowerCase();
+  if (k === ' ') { e.preventDefault(); if (document.activeElement && document.activeElement.blur) document.activeElement.blur(); nextTurn(); }
+  else if (k === 't') { initAudio(); twist(); }
+  else if (k === 'e') { initAudio(); ending(); }
+  else if (k === 'w') { if (!cfg.word) { cfg.word = 1; save('cfg', cfg); } showWord(); }
+  else if (k === 'n') newStory();
+  else if (k === 'f') fullscreen();
+});
+
+renderSettings();
+newStory();
+}
+</script>
+</body>
+</html>
